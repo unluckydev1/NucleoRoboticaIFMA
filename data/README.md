@@ -9,7 +9,7 @@ Os dados estão separados por assunto dentro de `data/`, para facilitar a manute
 - `achievements.js`: conquistas;
 - `news.js`: notícias;
 - `projects.js`: projetos, textos, fotos e vídeos;
-- `gallery.js`: galeria geral;
+- `gallery.js`: galeria geral (`thumb` é a miniatura, `src` é a foto ampliada);
 - `members.js`: integrantes.
 
 Para incluir um item, copie um objeto do mesmo arquivo e ajuste os campos. As mídias usam caminhos relativos à pasta principal do site, por exemplo `assets/projetos/orion-turtle/foto.jpeg`. Inclua legendas e dimensões originais (`width` e `height`) nas fotos. Os vídeos usam controles e carregamento padrão do navegador.

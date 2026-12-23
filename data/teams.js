@@ -62,7 +62,7 @@ window.NUCLEO_DATA.settings = {
     competitionsPageSize: 12,
 
     /* conquistas: itens na home / na página da equipe / por "página" em conquistas.html */
-    achievementsHomeLimit: 6,
+    achievementsHomeLimit: 4,
     achievementsTeamLimit: 5,
     achievementsPageSize: 10
   };

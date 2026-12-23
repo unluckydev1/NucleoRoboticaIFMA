@@ -82,6 +82,3 @@
 .comp-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .comp-controls[hidden] { display: none; }
 .comp-controls .comp-dots { margin: 0; }
-.comp-pause { width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-3); color: var(--accent-2); cursor: pointer; }
-:is(.comp-pause, .hero-pause)::before { display: block; width: 12px; height: 12px; margin: auto; background: currentColor; clip-path: polygon(0 0, 33% 0, 33% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%, 0 0); content: ''; }
-:is(.comp-pause, .hero-pause).is-paused::before { clip-path: polygon(10% 0, 100% 50%, 10% 100%); }

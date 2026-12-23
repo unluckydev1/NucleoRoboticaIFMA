@@ -38,19 +38,16 @@
         </span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
-        <a href="#top" aria-current="page">Início</a>
-        <a href="#noticias">Notícias</a>
-        <a href="conquistas.html">Conquistas</a>
-        <a href="competicoes.html">Competições</a>
-        <a href="#projetos">Projetos</a>
         <a href="#equipes">Equipes</a>
         <a href="integrantes.html">Integrantes</a>
+        <a href="#projetos">Projetos</a>
+        <a href="competicoes.html">Competições</a>
+        <a href="conquistas.html">Conquistas</a>
         <a href="galeria.html">Galeria</a>
       </nav>
-      <div class="theme-picker" role="group" aria-label="Tema do site">
-        <button class="theme-choice" type="button" data-theme-choice="ifma" aria-label="Tema IFMA" title="Tema IFMA"><i></i><span>IFMA</span></button>
-        <button class="theme-choice" type="button" data-theme-choice="orion" aria-label="Tema Órion" title="Tema Órion"><i></i><span>Órion</span></button>
-        <button class="theme-choice" type="button" data-theme-choice="nexa" aria-label="Tema NEXA" title="Tema NEXA"><i></i><span>NEXA</span></button>
+      <div class="theme-picker" role="group" aria-label="Tema das equipes">
+        <button class="theme-choice" type="button" data-theme-choice="orion" aria-label="Tema Órion" title="Tema Órion"></button>
+        <button class="theme-choice" type="button" data-theme-choice="nexa" aria-label="Tema NEXA" title="Tema NEXA"></button>
       </div>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-controls="main-nav" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -62,70 +59,14 @@
   <main id="conteudo">
 
     <section class="hero">
-      <div class="hero-photos">
-        <img class="hero-slide" src="assets/home/abertura.webp" alt="Estudante de uniforme verde ajusta os cabos do robô Orion Turtle na bancada do laboratório" width="1500" height="1000" fetchpriority="high">
-        <img class="hero-slide" data-src="assets/home/turtle.webp" alt="Robô de resgate Orion Turtle visto de frente, com a garra erguida" width="1500" height="1125">
-        <img class="hero-slide" data-src="assets/home/humanoide.webp" alt="Robô humanoide ÓRION ao lado da sua versão digital" width="1500" height="1000">
-        <img class="hero-slide" data-src="assets/home/tecnoarte.webp" alt="Turma do projeto TecnoArte reunida no campus" width="1500" height="844">
-      </div>
       <div class="wrap hero-inner">
-        <h1><span>Robótica feita</span> <span style="--n:1">em equipe</span> <span style="--n:2">no IFMA</span></h1>
-        <p class="lede" style="--n:3">
+        <h1>Núcleo de Robótica</h1>
+        <p class="lede">
           Estudantes que projetam, constroem e competem. O núcleo reúne as equipes
           Robotic Órion e NEXA 404 em um só lugar.
         </p>
-        <div class="hero-ctas" style="--n:4">
-          <a class="btn btn-light" href="#equipes">Conheça as equipes</a>
-          <a class="btn btn-line" href="#projetos">Ver os projetos</a>
-        </div>
+        <a class="btn btn-primary" href="#equipes">Conheça as equipes</a>
       </div>
-      <div class="hero-nav" style="--n:6">
-        <div class="wrap" role="group" aria-label="Fotos da abertura">
-          <button class="hero-tab" type="button">No laboratório</button>
-          <button class="hero-tab" type="button">Orion Turtle</button>
-          <button class="hero-tab" type="button">Humanoide</button>
-          <button class="hero-tab" type="button">TecnoArte</button>
-          <button class="hero-pause" type="button" aria-label="Pausar a troca de fotos"></button>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="noticias" class="section">
-      <div class="wrap">
-        <h2>Notícias</h2>
-        <div data-list="news"></div>
-      </div>
-    </section>
-
-
-    <section id="conquistas" class="section section-alt">
-      <div class="wrap">
-        <h2>Conquistas</h2>
-        <div data-list="achievements"></div>
-      </div>
-    </section>
-
-
-    <section id="competicoes" class="ticker-band">
-      <div class="wrap">
-        <h2>Onde competimos</h2>
-        <a class="list-more" href="competicoes.html">Ver competições e modalidades</a>
-      </div>
-      <div data-list="competitions"></div>
-    </section>
-
-
-    <section id="projetos" class="section">
-      <div class="wrap">
-        <h2>Projetos</h2>
-        <div data-list="projects"></div>
-      </div>
-    </section>
-
-
-    <section id="equipes" class="eq-section" aria-label="Equipes Robotic Órion e NEXA 404">
-      <div class="eq-split" id="eq-split"></div>
     </section>
 
 
@@ -133,7 +74,7 @@
       <div class="wrap about-grid">
 
         <div class="about-text">
-          <h2>O núcleo</h2>
+          <h2>Robótica feita em equipe no IFMA</h2>
           <p>
             O Núcleo de Robótica do IFMA Campus Santa Inês é o espaço onde
             estudantes de diferentes cursos aprendem eletrônica, mecânica e
@@ -145,6 +86,10 @@
           </p>
         </div>
 
+        <img class="about-photo" src="assets/home/abertura.webp" alt="Estudante de uniforme verde ajusta os cabos do robô Orion Turtle na bancada do laboratório" width="1500" height="1000" loading="lazy">
+
+      </div>
+      <div class="wrap">
         <dl class="purpose">
           <div>
             <dt>Missão</dt>
@@ -159,7 +104,44 @@
             <dd>Trabalho em equipe, inovação, inclusão e aprendizado contínuo.</dd>
           </div>
         </dl>
+      </div>
+    </section>
 
+
+    <section id="noticias" class="section section-alt">
+      <div class="wrap">
+        <h2>Notícias</h2>
+        <div data-list="news"></div>
+      </div>
+    </section>
+
+
+    <section id="equipes" class="eq-section" aria-label="Equipes Robotic Órion e NEXA 404">
+      <div class="eq-split" id="eq-split"></div>
+    </section>
+
+
+    <section id="projetos" class="section">
+      <div class="wrap">
+        <h2>Projetos</h2>
+        <div data-list="projects"></div>
+      </div>
+    </section>
+
+
+    <section id="conquistas" class="section section-alt">
+      <div class="wrap">
+        <h2>Conquistas</h2>
+        <div data-list="achievements"></div>
+      </div>
+    </section>
+
+
+    <section id="competicoes" class="section">
+      <div class="wrap">
+        <h2>Onde competimos</h2>
+        <div data-list="competitions"></div>
+        <a class="list-more" href="competicoes.html">Ver competições e modalidades</a>
       </div>
     </section>
 
@@ -186,7 +168,7 @@
         <div>
           <h2>Onde estamos</h2>
           <p>O núcleo funciona no IFMA Campus Santa Inês, no Maranhão.</p>
-          <a class="btn btn-primary" href="https://www.google.com/maps?q=IFMA%20Campus%20Santa%20In%C3%AAs%2C%20Maranh%C3%A3o" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+          <a class="list-more" href="https://www.google.com/maps?q=IFMA%20Campus%20Santa%20In%C3%AAs%2C%20Maranh%C3%A3o" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
         </div>
         <iframe
           id="maps"

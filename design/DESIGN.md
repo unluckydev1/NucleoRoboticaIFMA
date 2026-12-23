@@ -10,7 +10,10 @@ Redesenho de dezembro de 2026. Este arquivo guarda o que foi decidido e por quê
 - **Ação principal:** conhecer as equipes. Ação secundária: ver os projetos.
 - **Tom:** moderno, fluido, sério.
 
-**Correção de rumo (22/12/2026):** a primeira versão ficou institucional demais, parecida com um portal. O retorno foi trazer de volta temas, carrosséis e animações em sequência, com movimento fluido e formas rígidas de cantos arredondados. O que segue descreve a versão atual.
+**Correções de rumo (22/12/2026):**
+
+1. A primeira versão ficou institucional demais, parecida com um portal. Voltaram temas, carrosséis e animações em sequência.
+2. A segunda ficou poluída: fotos alternadas, letreiro, placar, peças animadas e muitos botões. O retorno foi que as formas antigas e menos botões eram mais limpos. O que segue descreve a versão atual.
 
 ## Referências
 
@@ -21,48 +24,52 @@ Redesenho de dezembro de 2026. Este arquivo guarda o que foi decidido e por quê
 | [Brainbots](https://brainbots.com.br/) | Resultados perto do topo |
 | [IFMA Campus Santa Inês](https://santaines.ifma.edu.br/) | Assinatura "instituto, nome, campus", faixa de menu verde-escura, manchete com lista e rodapé em colunas |
 
-**Direção:** o IFMA aparece na cor, na marca e no nome do campus. O resto é de equipe de robótica: movimento fluido sobre formas firmes. Nenhum texto ou imagem foi copiado das referências.
+**Direção:** fundo claro, muito espaço, uma forma e uma ação por tela.
+
+## O que as referências ensinam
+
+| Referência | O que se vê | O que foi aplicado |
+| --- | --- | --- |
+| ThundeRatz (principal) | Primeira tela só com a marca sobre uma foto; menu de 6 itens | Abertura com nome, uma frase e um botão; menu de 6 itens |
+| RioBotz | Fundo branco, texto ao lado de foto real; missão, visão e valores sem caixas | Seção do núcleo com uma foto e três colunas simples |
+| Brainbots | Resultados em lista com linhas finas | Conquistas em lista, sem caixas |
+
+Nenhum texto ou imagem foi copiado.
 
 ## Forma e tokens
 
 Ficam no início de `styles/nucleo.css`.
 
-- **Forma:** linhas retas, cantos de 10 px e uma diagonal reta na abertura, a mesma que divide o painel das equipes. Sem círculos decorativos nem curvas soltas.
-- **Cor:** verde do IFMA `#1F7A33`, verde-escuro `#0F4A1E` nas faixas, vermelho em traços e datas. Órion e NEXA trocam a paleta inteira.
+- **Forma:** um círculo grande e suave na abertura, repetido menor nos cabeçalhos internos. O resto são linhas retas e cantos de 10 px.
+- **Cor:** verde do IFMA `#1F7A33` no topo, `#0F4A1E` no rodapé e nos títulos, vermelho em traços e datas. Órion e NEXA trocam a paleta inteira.
 - **Fonte:** Rajdhani nos títulos, a mesma das equipes; Inter nos textos.
 - **Sombra:** só no cartão sob o mouse e em janelas por cima da página.
 
 ## Movimento
 
-| Onde | O que acontece | Por quê |
-| --- | --- | --- |
-| Abertura | Título, texto e botões entram em sequência; quatro fotos se alternam | Mostra pessoas e robôs logo na primeira tela |
-| Cabeçalhos | Formas da marca do IF no tema geral, estrelas na Órion, circuitos na NEXA | Cada tema tem uma linguagem só dele |
-| Listas | Um item entra depois do outro | Conduz a leitura |
-| Conquistas | O placar conta até o total real | Dá peso aos resultados |
-| Competições | Letreiro contínuo | Mostra todas em uma faixa |
-| Temas | A cor nova se abre a partir do botão | Mostra o efeito da escolha |
+| Onde | O que acontece |
+| --- | --- |
+| Abertura | Título, frase e botão entram em sequência; o círculo se move devagar |
+| Listas | Um item entra depois do outro |
+| Carrosséis | Passam sozinhos até a pessoa assumir o controle |
+| Temas | A cor nova se abre a partir do botão; estrelas na Órion, circuitos na NEXA |
 
-**Limites:** fotos e carrosséis têm botão de pausar; o letreiro para com o mouse ou o foco; tudo respeita o movimento reduzido.
+Tudo respeita o movimento reduzido.
 
-## O que existe e o que saiu
-
-### Voltou, melhorado
-
-| Elemento | Antes | Agora |
-| --- | --- | --- |
-| Seletor de tema | Bolinhas sem nome; recarregava a página | Três opções com nome, troca na hora |
-| Carrosséis automáticos | Sem como parar | Botão de pausar; esperam durante o uso |
-| Cartões que sobem no hover | Um efeito para cada tipo | O mesmo efeito em todos |
-
-### Removido
+## O que saiu, e por quê
 
 | Elemento | Motivo |
 | --- | --- |
-| Quadros vazios no lugar de fotos | Davam aparência de site inacabado |
-| Rótulo acima de cada título | Repetia o que o título já dizia |
-| Círculos e texturas de fundo | As formas da marca do IF fazem esse papel com sentido |
-| Numerais 01 e 02 nas equipes | Sugeriam uma ordem que não existe |
+| Fotos alternadas e seus cinco botões | Disputavam atenção com o título |
+| Segundo botão da abertura | Uma ação principal basta |
+| Peças animadas da marca do IF | Muitas formas pequenas atrás do texto |
+| Letreiro de competições | Movimento constante; os nomes em linha dizem o mesmo |
+| Placar de pódios em caixas | Repetia o que a lista já mostra |
+| Botões de pausar | O carrossel para quando a pessoa o usa |
+| Setas da galeria na home | Arraste e bolinhas bastam |
+| Início e Notícias no menu | A marca leva ao início; as notícias estão na home |
+| Botão IFMA no seletor | Tocar no tema ativo já volta |
+| Quadros vazios e rótulos acima dos títulos | Aparência de inacabado e repetição |
 
 ### Mantido
 

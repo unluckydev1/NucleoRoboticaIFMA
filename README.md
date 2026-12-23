@@ -31,18 +31,17 @@ As pastas de fotos podem ser criadas dentro de `assets/` conforme forem necessá
 
 ## Identidade visual e navegação
 
-As páginas do núcleo abrem no tema IFMA. O seletor no topo troca para Órion ou NEXA na hora, sem recarregar, e a escolha fica guardada no navegador.
+As páginas do núcleo abrem no tema IFMA. Os dois botões no topo trocam para Órion ou NEXA na hora, sem recarregar; tocar de novo no tema ativo volta ao do IFMA. A escolha fica guardada no navegador.
 
 Sem escolha guardada, o tema acompanha a equipe de onde a pessoa veio: o parâmetro `context` passa pelos links internos e termina ao voltar ao Núcleo. Filtros como `equipe` selecionam dados e não alteram o tema.
 
-As cores do IFMA ficam no início de `styles/nucleo.css`; as das equipes, em `palettes`, em `javascript/theme.js`. Cada tema leva um efeito ao cabeçalho da página: formas da marca do IF no tema geral (`javascript/shapes.js`), estrelas na Órion e circuitos na NEXA. Os intervalos das estrelas cadentes ficam em `--shooting-star-interval` e `--shooting-star-secondary-interval`, dentro de `.starfield` (`styles/base.css`).
+As cores do IFMA ficam no início de `styles/nucleo.css`; as das equipes, em `palettes`, em `javascript/theme.js`. No cabeçalho das páginas, o tema geral tem um círculo grande e suave ("forma do núcleo", em `styles/nucleo.css`), a Órion tem estrelas e a NEXA, circuitos. Os intervalos das estrelas cadentes ficam em `--shooting-star-interval` e `--shooting-star-secondary-interval`, dentro de `.starfield` (`styles/base.css`).
 
 Para ajustar o campo de estrelas, edite `STAR_CONFIG` no início de `javascript/stars.js`. Para ajustar os circuitos, edite `CFG` no início de `javascript/circuit.js`. Os dois arquivos expõem `NUCLEO_FX.stars(elemento)` e `NUCLEO_FX.circuit(canvas)`, usados também pelos painéis da home.
 
 ## Movimento
 
-- **Abertura:** as fotos se alternam a cada 6 segundos (`hero-progress`, em `styles/nucleo.css`). Para trocar uma foto, edite `.hero-slide` e `.hero-tab` em `index.html`, na mesma ordem.
-- **Carrosséis** (notícias, projetos, integrantes, galeria e fotos de competição) passam sozinhos enquanto estão na tela, esperam quando a pessoa usa a lista e têm botão de pausar. Os tempos ficam em `autoPass`, em `javascript/widgets.js`.
+- **Carrosséis** passam sozinhos enquanto estão na tela, esperam com o mouse em cima e param de vez quando a pessoa assume o controle. O tempo fica em `autoPass`, em `javascript/widgets.js`.
 - **Entrada em sequência:** listas marcadas com `.seq` mostram um item depois do outro (`javascript/motion.js`).
 - **Movimento reduzido:** com a opção ligada no sistema, as animações param e nada troca sozinho.
 - **Páginas de listagem** (integrantes, competições, galeria) fazem os itens surgirem em sequência ao abrir. O efeito é `.stagger-in` (`styles/base.css`), aplicado por `NUCLEO_DOM.stagger`.
@@ -64,8 +63,7 @@ Para ajustar o campo de estrelas, edite `STAR_CONFIG` no início de `javascript/
 | `javascript/widgets.js` | Bolinhas de navegação, passagem automática, visualizador de imagens e perfil ampliado |
 | `javascript/equipes.js`, `styles/equipes.css` | Seção Equipes da home (painéis divididos por diagonal) |
 | `javascript/theme.js` | Temas e escolha guardada; carregado no início do `<body>` |
-| `javascript/hero.js` | Troca de fotos da abertura |
-| `javascript/motion.js` | Entradas em sequência e contagem do placar |
+| `javascript/motion.js` | Entradas em sequência |
 | `javascript/common.js` | Seletor de tema, efeito do cabeçalho, menu e ano do rodapé |
 | `styles/nucleo.css` | Identidade das páginas do núcleo; carregado por último |
 | `styles/polish.css` | Acabamento comum ao núcleo, à Órion e à NEXA |

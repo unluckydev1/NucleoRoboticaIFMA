@@ -6,10 +6,10 @@
      Os itens são os filhos do trilho (os que estiverem com
      [hidden] são ignorados). Devolve { refresh() }.
 
-   NUCLEO_WIDGETS.autoPass(trilho, { interval, resume })
+   NUCLEO_WIDGETS.autoPass(trilho, { interval })
      Avança o trilho um item por vez, em loop, enquanto ele está na tela.
-     Espera quando a pessoa usa a lista (mouse em cima, foco, arraste,
-     setas) e tem botão de pausar ao lado das bolinhas.
+     Espera com o mouse em cima ou o foco na lista e para de vez quando a
+     pessoa assume o controle (toque, arraste, rolagem, setas, bolinhas).
 
    NUCLEO_WIDGETS.lightbox().open(lista, indice)
      Visualizador em tela cheia para ampliar fotos.
@@ -33,7 +33,6 @@ window.NUCLEO_WIDGETS = (function () {
 
     const controls = el('div', 'comp-controls');
     controls.appendChild(box);
-    if (track._autoPass) controls.appendChild(track._autoPass.button);
 
     if (opts.host) opts.host.appendChild(controls);
     else track.insertAdjacentElement('afterend', controls);
@@ -117,7 +116,7 @@ window.NUCLEO_WIDGETS = (function () {
 
   /* ---------- passada automática ---------- */
 
-  function autoPass(track, { interval = 3200, resume = 6000 } = {}) {
+  function autoPass(track, { interval = 4500 } = {}) {
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -126,21 +125,16 @@ window.NUCLEO_WIDGETS = (function () {
     let timer = 0;
     let ownScrollUntil = 0;
     let onScreen = false;
-    let paused = false;
-
-    const button = el('button', 'comp-pause');
-    button.type = 'button';
+    let taken = false;   // a pessoa assumiu o controle
 
     function schedule(delay) {
       window.clearTimeout(timer);
-      if (onScreen && !paused) timer = window.setTimeout(pass, delay);
+      if (onScreen && !taken) timer = window.setTimeout(pass, delay);
     }
 
-    function setPaused(value) {
-      paused = value;
-      button.classList.toggle('is-paused', paused);
-      button.setAttribute('aria-label', paused ? 'Retomar passagem automática' : 'Pausar passagem automática');
-      schedule(interval);
+    function stop() {
+      taken = true;
+      window.clearTimeout(timer);
     }
 
     function step() {
@@ -165,20 +159,16 @@ window.NUCLEO_WIDGETS = (function () {
       schedule(interval);
     }
 
-    button.addEventListener('click', () => setPaused(!paused));
-
     /* rolagem fora da nossa janela = ação da pessoa */
     track.addEventListener('scroll', () => {
-      if (performance.now() > ownScrollUntil) schedule(resume);
+      if (performance.now() > ownScrollUntil) stop();
     }, { passive: true });
+    track.addEventListener('pointerdown', stop, { passive: true });
 
     new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       schedule(interval);
     }, { threshold: 0.4 }).observe(track);
-
-    setPaused(false);
-    track._autoPass = { button };
   }
 
 

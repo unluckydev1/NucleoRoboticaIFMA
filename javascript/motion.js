@@ -2,7 +2,6 @@
    MOVIMENTO (motion.js)
    - marca blocos para entrarem suavemente ao rolar (data-reveal)
    - faz os itens das listas entrarem um a um (.seq)
-   - conta os números do placar (data-count)
    - encolhe o cabeçalho depois que a página rola
    O painel de equipes e a abertura têm animação própria.
    ========================================================= */
@@ -32,24 +31,12 @@
     run(node);
   }, { threshold, rootMargin: `${PASSED} 0px 0px` }).observe(node);
 
-  document.querySelectorAll('.news-track, .proj-track, .team-grid, .gal-track, .podium, .score, .purpose, .timeline, .comp-track')
+  document.querySelectorAll('.news-track, .proj-track, .team-grid, .gal-track, .podium, .chips, .purpose, .timeline, .comp-track')
     .forEach((box) => {
       Array.from(box.children).forEach((child, i) => child.style.setProperty('--i', Math.min(i, 8)));
       box.classList.add('seq');
       once(box, () => box.classList.add('seq-on'), 0.12);
     });
-
-  /* ---------- placar: conta de zero até o valor ---------- */
-  document.querySelectorAll('[data-count]').forEach((node) => once(node, () => {
-    const total = Number(node.dataset.count);
-    const start = performance.now();
-    const tick = (now) => {
-      const t = Math.min((now - start) / 900, 1);
-      node.textContent = String(Math.round(total * (1 - (1 - t) ** 3)));
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }));
 
   /* ---------- entrada ao rolar ---------- */
   const SKIP = '[data-list], .eq-split, .rise, script, style';

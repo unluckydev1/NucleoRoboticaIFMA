@@ -260,26 +260,18 @@
     /* mais recentes primeiro; a lista inteira fica em competicoes.html */
     const sorted = byYearDesc(allItems);
 
-    /* home: letreiro contínuo; a segunda cópia só fecha o loop e fica fora da leitura */
+    /* home: só os nomes, cada um leva à página da competição */
     if (!team) {
-      const ticker = el('div', 'ticker');
-      const strip = (copy) => {
-        const ul = el('ul', 'ticker-strip');
-        if (copy) ul.setAttribute('aria-hidden', 'true');
-        sorted.forEach((c) => {
-          const li = el('li');
-          const a = el('a');
-          a.href = compHref(c);
-          a.title = c.name;
-          if (copy) a.tabIndex = -1;
-          a.append(el('span', '', c.short || c.name), el('small', '', compYears(c).join(', ')));
-          li.appendChild(a);
-          ul.appendChild(li);
-        });
-        return ul;
-      };
-      ticker.append(strip(false), strip(true));
-      box.appendChild(ticker);
+      const ul = el('ul', 'chips');
+      sorted.forEach((c) => {
+        const li = el('li');
+        const a = el('a', '', c.short || c.name);
+        a.href = compHref(c);
+        a.title = c.name;
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
       return;
     }
 
@@ -391,22 +383,6 @@
     const pool = featured.length ? featured : sorted;
     const max = limitOf(team ? 'achievementsTeamLimit' : 'achievementsHomeLimit', team ? 5 : 6);
     const items = pool.slice(0, max);
-
-    /* home: quantos pódios já saíram, contados da lista inteira */
-    if (!team) {
-      const score = el('dl', 'score');
-      [1, 2, 3].forEach((place) => {
-        const total = allItems.filter((a) => Number(a.place) === place).length;
-        if (!total) return;
-        const cell = el('div');
-        const value = el('dd', '', String(total));
-        value.dataset.count = String(total);
-        cell.dataset.place = String(place);
-        cell.append(el('dt', '', `${place}º lugar`), value);
-        score.appendChild(cell);
-      });
-      box.appendChild(score);
-    }
 
     const ul = el('ul', team ? 'timeline' : 'podium');
     items.forEach((a) => ul.appendChild(team
@@ -661,7 +637,6 @@
       if (n.date) card.appendChild(el('span', 'news-date', fmtDate(n.date)));
       card.appendChild(el('h3', '', n.title));
       if (n.summary) card.appendChild(el('p', '', n.summary));
-      if (href) card.appendChild(el('span', 'card-more', n.link ? 'Ler notícia' : 'Ver a competição'));
       track.appendChild(card);
     });
 
@@ -716,8 +691,9 @@
 
     const slider = page ? null : el('div', 'comp-slider');
     const carousel = page ? null : el('div', 'comp-carousel');
-    const prev = page ? null : arrowButton('comp-btn', 'prev', 'Fotos anteriores');
-    const next = page ? null : arrowButton('comp-btn', 'next', 'Próximas fotos');
+    const hasArrows = !page && Boolean(team);   // na home, arraste e bolinhas bastam
+    const prev = hasArrows ? arrowButton('comp-btn', 'prev', 'Fotos anteriores') : null;
+    const next = hasArrows ? arrowButton('comp-btn', 'next', 'Próximas fotos') : null;
     const track = el('div', page ? 'gallery-collection' : 'gal-track');
     track.setAttribute('aria-label', page ? 'Coleção de fotos' : 'Galeria de fotos, arraste para ver mais');
 
@@ -741,10 +717,10 @@
       stagger(track);
       box.appendChild(track);
     } else {
-      carousel.append(prev, track, next);
+      carousel.append(...[prev, track, next].filter(Boolean));
       slider.appendChild(carousel);
       box.appendChild(slider);
-      dragScroll(track, { fade: false });
+      dragScroll(track, { fade: !hasArrows });
     }
 
     const visible = () => nodes.filter((n) => !n.node.hidden);
@@ -755,19 +731,19 @@
       return first ? first.node.offsetWidth + gap : 300;
     }
 
-    if (!page) {
+    if (hasArrows) {
       prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
       next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
     }
 
     function arrows() {
-      if (page) return;
+      if (!hasArrows) return;
       const max = track.scrollWidth - track.clientWidth - 2;
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= max;
     }
 
-    if (!page) {
+    if (hasArrows) {
       track.addEventListener('scroll', arrows, { passive: true });
       window.addEventListener('resize', arrows);
     }

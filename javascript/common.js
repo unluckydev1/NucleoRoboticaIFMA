@@ -10,9 +10,10 @@ const sourceTeam = document.body.dataset.team || '';    // só nas páginas das 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
-/* ---------- efeito animado: cada tema tem o seu ---------- */
+/* ---------- efeito animado: estrelas na Órion, circuitos na NEXA ----------
+   O tema geral usa só o círculo do CSS (nucleo.css: "forma do núcleo"). */
 
-const MOTIFS = { ifma: 'shapes', orion: 'stars', nexa: 'circuit' };
+const MOTIFS = { orion: 'stars', nexa: 'circuit' };
 
 function mountMotif() {
   const host = document.querySelector('main .hero, main .page-head, main .project-hero');
@@ -26,18 +27,20 @@ function mountMotif() {
   const layer = document.createElement(effect === 'stars' ? 'div' : 'canvas');
   layer.className = effect === 'stars' ? 'motif starfield' : 'motif';
   layer.setAttribute('aria-hidden', 'true');
-  host.prepend(layer);   // atrás da foto da abertura
+  host.prepend(layer);
   mount(layer);
 }
 
 
-/* ---------- seletor de tema ---------- */
+/* ---------- seletor de tema: tocar no tema ativo volta ao do IFMA ---------- */
 
 const picker = document.querySelector('.theme-picker');
 
 function markChoice() {
   picker.querySelectorAll('[data-theme-choice]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme.current));
+    const { themeChoice } = button.dataset;
+    button.setAttribute('aria-pressed', String(themeChoice === theme.current));
+    button.title = themeChoice === theme.current ? 'Voltar ao tema do IFMA' : button.getAttribute('aria-label');
   });
 }
 
@@ -45,10 +48,11 @@ if (picker && theme) {
   markChoice();
   picker.addEventListener('click', (event) => {
     const button = event.target.closest('[data-theme-choice]');
-    if (!button || button.dataset.themeChoice === theme.current) return;
+    if (!button) return;
+    const { themeChoice } = button.dataset;
 
     const change = () => {
-      theme.set(button.dataset.themeChoice);
+      theme.set(themeChoice === theme.current ? 'ifma' : themeChoice);
       markChoice();
       mountMotif();
     };

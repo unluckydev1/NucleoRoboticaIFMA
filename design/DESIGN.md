@@ -8,7 +8,9 @@ Redesenho de dezembro de 2026. Este arquivo guarda o que foi decidido e por quê
 - **Objetivo:** mostrar quem faz robótica no IFMA Campus Santa Inês, o que constrói e o que já conquistou.
 - **Público (suposição):** estudantes, famílias, servidores, organizadores de competições e apoiadores, em boa parte pelo celular.
 - **Ação principal:** conhecer as equipes. Ação secundária: ver os projetos.
-- **Tom:** institucional, direto, jovem.
+- **Tom:** moderno, fluido, sério.
+
+**Correção de rumo (22/12/2026):** a primeira versão ficou institucional demais, parecida com um portal. O retorno foi trazer de volta temas, carrosséis e animações em sequência, com movimento fluido e formas rígidas de cantos arredondados. O que segue descreve a versão atual.
 
 ## Referências
 
@@ -19,40 +21,48 @@ Redesenho de dezembro de 2026. Este arquivo guarda o que foi decidido e por quê
 | [Brainbots](https://brainbots.com.br/) | Resultados perto do topo |
 | [IFMA Campus Santa Inês](https://santaines.ifma.edu.br/) | Assinatura "instituto, nome, campus", faixa de menu verde-escura, manchete com lista e rodapé em colunas |
 
-**Direção:** a estrutura e as cores vêm do IFMA; a parte moderna vem de foto grande, tipografia forte e espaço. Nenhum texto ou imagem foi copiado das referências.
+**Direção:** o IFMA aparece na cor, na marca e no nome do campus. O resto é de equipe de robótica: movimento fluido sobre formas firmes. Nenhum texto ou imagem foi copiado das referências.
 
-## Tokens
+## Forma e tokens
 
-Ficam no início de `styles/institucional.css`.
+Ficam no início de `styles/nucleo.css`.
 
-- **Cor:** branco e verde claro no fundo, verde do IFMA `#1F7A33` como destaque, verde-escuro `#0F4A1E` nas faixas. Vermelho só em datas e no item ativo do menu.
-- **Fonte:** Open Sans nas páginas do núcleo. Rajdhani aparece só no painel das equipes.
-- **Raio:** 6 px. **Borda:** 1 px. **Sombra:** só em janelas que abrem por cima da página.
+- **Forma:** linhas retas, cantos de 10 px e uma diagonal reta na abertura, a mesma que divide o painel das equipes. Sem círculos decorativos nem curvas soltas.
+- **Cor:** verde do IFMA `#1F7A33`, verde-escuro `#0F4A1E` nas faixas, vermelho em traços e datas. Órion e NEXA trocam a paleta inteira.
+- **Fonte:** Rajdhani nos títulos, a mesma das equipes; Inter nos textos.
+- **Sombra:** só no cartão sob o mouse e em janelas por cima da página.
+
+## Movimento
+
+| Onde | O que acontece | Por quê |
+| --- | --- | --- |
+| Abertura | Título, texto e botões entram em sequência; quatro fotos se alternam | Mostra pessoas e robôs logo na primeira tela |
+| Cabeçalhos | Circuitos ou estrelas, conforme o tema | Liga o núcleo à identidade das equipes |
+| Listas | Um item entra depois do outro | Conduz a leitura |
+| Conquistas | O placar conta até o total real | Dá peso aos resultados |
+| Competições | Letreiro contínuo | Mostra todas em uma faixa |
+| Temas | A cor nova se abre a partir do botão | Mostra o efeito da escolha |
+
+**Limites:** fotos e carrosséis têm botão de pausar; o letreiro para com o mouse ou o foco; tudo respeita o movimento reduzido.
 
 ## O que existe e o que saiu
+
+### Voltou, melhorado
+
+| Elemento | Antes | Agora |
+| --- | --- | --- |
+| Seletor de tema | Bolinhas sem nome; recarregava a página | Três opções com nome, troca na hora |
+| Carrosséis automáticos | Sem como parar | Botão de pausar; esperam durante o uso |
+| Cartões que sobem no hover | Um efeito para cada tipo | O mesmo efeito em todos |
 
 ### Removido
 
 | Elemento | Motivo |
 | --- | --- |
-| Seletor manual de tema | Bolinhas sem rótulo, recarregava a página e guardava um estado difícil de desfazer |
-| Carrosséis que andavam sozinhos | Tiravam o conteúdo da tela durante a leitura |
-| Rótulo acima de cada título | Repetia o que o título já dizia |
-| Brilhos, círculos tracejados e texturas | Enfeite sem função |
-| Sombras em cartões parados | A borda já separa |
-| Numerais 01 e 02 nas equipes | Sugeriam uma ordem que não existe |
-| Selo de função sobre o avatar | A função já está escrita ao lado |
 | Quadros vazios no lugar de fotos | Davam aparência de site inacabado |
-
-### Mudado
-
-| Elemento | Como ficou |
-| --- | --- |
-| Botões | Um principal e um secundário por área; o resto é link com seta |
-| Menu | A mesma ordem em todas as páginas |
-| Notícias | Uma manchete e uma lista, com link para a competição |
-| Conquistas | Colocação em destaque, logo depois das notícias |
-| Hover | Só muda a cor da borda; nada sobe |
+| Rótulo acima de cada título | Repetia o que o título já dizia |
+| Círculos e texturas de fundo | Os circuitos fazem esse papel com sentido |
+| Numerais 01 e 02 nas equipes | Sugeriam uma ordem que não existe |
 
 ### Mantido
 

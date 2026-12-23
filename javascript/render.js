@@ -132,7 +132,8 @@
       typeof i === 'string' ? { src: i, caption: '' } : i
     );
 
-  /* arrastar com o mouse (toque usa a rolagem nativa) e dica de que há mais */
+  /* arrastar com o mouse (toque usa a rolagem nativa), dica de que há mais
+     e passada automática em loop (widgets.js: autoPass) */
   function dragScroll(track, { fade = true } = {}) {
     let down = false;
     let drag = false;
@@ -143,6 +144,7 @@
 
     track.classList.add('drag-row');
     track.addEventListener('dragstart', (e) => e.preventDefault());
+    if (W) W.autoPass(track);
 
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -258,21 +260,26 @@
     /* mais recentes primeiro; a lista inteira fica em competicoes.html */
     const sorted = byYearDesc(allItems);
 
-    /* home: índice com nome e anos (cada linha leva à página da competição) */
+    /* home: letreiro contínuo; a segunda cópia só fecha o loop e fica fora da leitura */
     if (!team) {
-      const ul = el('ul', 'comp-index');
-
-      sorted.slice(0, limitOf('competitionsHomeLimit', 10)).forEach((c) => {
-        const li = el('li');
-        const a = el('a');
-        a.href = compHref(c);
-        a.title = c.name;
-        a.append(el('span', '', c.short || c.name), el('small', '', compYears(c).join(', ')));
-        li.appendChild(a);
-        ul.appendChild(li);
-      });
-
-      box.appendChild(ul);
+      const ticker = el('div', 'ticker');
+      const strip = (copy) => {
+        const ul = el('ul', 'ticker-strip');
+        if (copy) ul.setAttribute('aria-hidden', 'true');
+        sorted.forEach((c) => {
+          const li = el('li');
+          const a = el('a');
+          a.href = compHref(c);
+          a.title = c.name;
+          if (copy) a.tabIndex = -1;
+          a.append(el('span', '', c.short || c.name), el('small', '', compYears(c).join(', ')));
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        return ul;
+      };
+      ticker.append(strip(false), strip(true));
+      box.appendChild(ticker);
       return;
     }
 
@@ -384,6 +391,22 @@
     const pool = featured.length ? featured : sorted;
     const max = limitOf(team ? 'achievementsTeamLimit' : 'achievementsHomeLimit', team ? 5 : 6);
     const items = pool.slice(0, max);
+
+    /* home: quantos pódios já saíram, contados da lista inteira */
+    if (!team) {
+      const score = el('dl', 'score');
+      [1, 2, 3].forEach((place) => {
+        const total = allItems.filter((a) => Number(a.place) === place).length;
+        if (!total) return;
+        const cell = el('div');
+        const value = el('dd', '', String(total));
+        value.dataset.count = String(total);
+        cell.dataset.place = String(place);
+        cell.append(el('dt', '', `${place}º lugar`), value);
+        score.appendChild(cell);
+      });
+      box.appendChild(score);
+    }
 
     const ul = el('ul', team ? 'timeline' : 'podium');
     items.forEach((a) => ul.appendChild(team
@@ -548,12 +571,12 @@
 
     /* home e páginas das equipes: cartões que levam ao integrante.
        Há um limite (settings.memberLimit ou data-limit): o que passar
-       dele fica fora e o link "ver todos" leva à página completa. Na home,
+       dele fica fora; a fileira é arrastável e o link "ver todos" leva à página completa. Na home,
        cada equipe tem lugar garantido para que o corte não deixe uma de fora. */
     const limit =
       Number(box.dataset.limit) || (D.settings || {}).memberLimit || 8;
 
-    const grid = el('div', team ? 'team-grid' : 'people-grid');
+    const grid = el('div', 'team-grid');
 
     let chosen = orderedItems.slice(0, limit);
     if (!team) {
@@ -567,7 +590,7 @@
       const href =
         `${root}integrantes.html${team ? `?equipe=${team}` : ''}#${memberId.get(m)}`;
 
-      const card = el('a', team ? 'team-card' : 'person');
+      const card = el('a', 'team-card');
       card.href = href;
       card.setAttribute('aria-label', `Ver ${m.name} em Integrantes`);
       card.setAttribute('aria-haspopup', 'dialog');
@@ -588,7 +611,6 @@
     });
 
     box.appendChild(grid);
-    if (!team) return;
     dragScroll(grid);
     if (W) W.dots(grid, { host: box });
   }
@@ -626,35 +648,26 @@
       return;
     }
 
-    /* a primeira notícia da lista é a manchete; as seguintes ficam ao lado */
-    const layout = el('div', 'news-layout');
-    const rest = el('div', 'news-rest');
+    const track = el('div', 'news-track');
 
-    items.forEach((n, i) => {
-      const lead = i === 0;
+    items.forEach((n) => {
       const comp = n.competition && compIndex[n.competition];
       const href = n.link || (comp ? compHref(comp) : '');
-      const card = el('article', lead ? 'news-lead' : 'news-item');
+      const card = el(href ? 'a' : 'article', 'news-card');
+      if (href) card.href = href;
+      if (n.link) { card.target = '_blank'; card.rel = 'noopener noreferrer'; }
 
       if (n.image) card.appendChild(media('news-media', n.image, ''));
-      if (n.date) card.appendChild(el('p', 'news-date', fmtDate(n.date)));
-
-      const h3 = el('h3');
-      if (href) {
-        const link = el('a', '', n.title);
-        link.href = href;
-        if (n.link) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-        h3.appendChild(link);
-      } else {
-        h3.textContent = n.title;
-      }
-      card.appendChild(h3);
-      if (n.summary) card.appendChild(el('p', 'news-summary', n.summary));
-      (lead ? layout : rest).appendChild(card);
+      if (n.date) card.appendChild(el('span', 'news-date', fmtDate(n.date)));
+      card.appendChild(el('h3', '', n.title));
+      if (n.summary) card.appendChild(el('p', '', n.summary));
+      if (href) card.appendChild(el('span', 'card-more', n.link ? 'Ler notícia' : 'Ver a competição'));
+      track.appendChild(card);
     });
 
-    if (rest.children.length) layout.appendChild(rest);
-    box.appendChild(layout);
+    box.appendChild(track);
+    dragScroll(track);
+    if (W) W.dots(track, { host: box });
   }
 
   function renderProjects(box, items) {
@@ -663,13 +676,13 @@
       return;
     }
 
-    const grid = el('div', 'proj-tiles');
+    const grid = el('div', 'proj-track');
 
     items.forEach((p) => {
-      const card = el('a', 'proj-tile');
+      const card = el('a', 'proj-card');
       card.href = `${root}projeto.html?p=${encodeURIComponent(p.id || slug(p.title))}`;
 
-      const body = el('div', 'proj-tile-body');
+      const body = el('div', 'proj-body');
       body.appendChild(el('h3', '', p.title));
       if (p.description) body.appendChild(el('p', '', p.description));
       const facts = [p.category, toArray(p.teams || p.team || []).filter(Boolean).map(teamName).join(' e '), p.status];
@@ -680,10 +693,12 @@
     });
 
     box.appendChild(grid);
+    dragScroll(grid);
+    if (W) W.dots(grid, { host: box });
   }
 
   /* galeria: na página Galeria há uma coleção em grade; nos demais
-     páginas das equipes há um carrossel. Clicar numa foto amplia. Na home só as primeiras
+     pontos há um carrossel. Clicar numa foto amplia. Na home só as primeiras
      (settings.galleryHomeLimit). O filtro por ano fica em galeria.js,
      que usa box._gallery.apply(). */
   function renderGallery(box, items) {
@@ -692,9 +707,8 @@
       return;
     }
 
-    const full = box.dataset.view === 'page';
-    const page = full || !team;   // grade na página Galeria e na home; carrossel nas equipes
-    const limit = full
+    const page = box.dataset.view === 'page';
+    const limit = page
       ? Infinity
       : Number(box.dataset.limit) || (D.settings || {}).galleryHomeLimit || 8;
 
@@ -795,7 +809,7 @@
     requestAnimationFrame(arrows);
 
     /* na home, leva à página completa */
-    if (!full) {
+    if (!page) {
       const cta = el('div', 'section-cta');
       const a = el('a', 'list-more', 'Ver galeria completa');
       a.href = `${root}galeria.html`;

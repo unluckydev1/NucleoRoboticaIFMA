@@ -9,7 +9,7 @@
    ========================================================= */
 
 (function () {
-function mountCircuit(canvas) {
+function mountCircuit(canvas, options = {}) {
   if (!canvas || !canvas.getContext) return;
 
   const ctx = canvas.getContext('2d');
@@ -24,7 +24,8 @@ function mountCircuit(canvas) {
     wait: [0.3, 3.5],         // pausa (s) entre uma passagem e outra
     purpleShare: 0.3,         // fatia de trilhas roxas
     green: '134, 208, 17',
-    purple: '144, 64, 208'
+    purple: '144, 64, 208',
+    ...options                // ex.: { green, purple } para outras cores
   };
 
   /* direções: 0=L 1=SE 2=S 3=SO 4=O 5=NO 6=N 7=NE */

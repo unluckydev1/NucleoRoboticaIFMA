@@ -1,5 +1,5 @@
 /* Páginas internas (Integrantes, Competições): cabeçalho da página e filtros.
-   Cores e tipografia: institucional.css. */
+   Cores e tipografia: nucleo.css. */
 
 .page-head {
   padding: 40px 0 28px;
@@ -16,14 +16,6 @@
 .page-head p:last-child {
   max-width: 560px;
   margin: 0;
-}
-
-body[data-context-team] .page-head {
-  border-bottom: 3px solid var(--context-accent);
-}
-
-body[data-context-team] .page-head .eyebrow {
-  color: var(--context-accent-strong);
 }
 
 

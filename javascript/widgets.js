@@ -6,6 +6,11 @@
      Os itens são os filhos do trilho (os que estiverem com
      [hidden] são ignorados). Devolve { refresh() }.
 
+   NUCLEO_WIDGETS.autoPass(trilho, { interval, resume })
+     Avança o trilho um item por vez, em loop, enquanto ele está na tela.
+     Espera quando a pessoa usa a lista (mouse em cima, foco, arraste,
+     setas) e tem botão de pausar ao lado das bolinhas.
+
    NUCLEO_WIDGETS.lightbox().open(lista, indice)
      Visualizador em tela cheia para ampliar fotos.
      lista = [{ src, caption, label }]  (sem src = espaço reservado)
@@ -26,8 +31,12 @@ window.NUCLEO_WIDGETS = (function () {
     box.setAttribute('aria-label', 'Posição no carrossel');
     box.appendChild(strip);
 
-    if (opts.host) opts.host.appendChild(box);
-    else track.insertAdjacentElement('afterend', box);
+    const controls = el('div', 'comp-controls');
+    controls.appendChild(box);
+    if (track._autoPass) controls.appendChild(track._autoPass.button);
+
+    if (opts.host) opts.host.appendChild(controls);
+    else track.insertAdjacentElement('afterend', controls);
 
     let buttons = [];
     let total = 0;
@@ -68,8 +77,8 @@ window.NUCLEO_WIDGETS = (function () {
     function update() {
       /* sem o que rolar, não há o que mostrar */
       const scrollable = track.scrollWidth - track.clientWidth > 2;
-      box.hidden = total < 2 || !scrollable;
-      if (box.hidden) return;
+      controls.hidden = total < 2 || !scrollable;
+      if (controls.hidden) return;
 
       const visible = Math.min(MAX_VISIBLE, total);
       const active = current();
@@ -103,6 +112,73 @@ window.NUCLEO_WIDGETS = (function () {
 
     refresh();
     return { refresh };
+  }
+
+
+  /* ---------- passada automática ---------- */
+
+  function autoPass(track, { interval = 3200, resume = 6000 } = {}) {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const SETTLE = 800;   // duração máxima da rolagem suave iniciada por nós
+    const canHover = window.matchMedia('(hover: hover)');
+    let timer = 0;
+    let ownScrollUntil = 0;
+    let onScreen = false;
+    let paused = false;
+
+    const button = el('button', 'comp-pause');
+    button.type = 'button';
+
+    function schedule(delay) {
+      window.clearTimeout(timer);
+      if (onScreen && !paused) timer = window.setTimeout(pass, delay);
+    }
+
+    function setPaused(value) {
+      paused = value;
+      button.classList.toggle('is-paused', paused);
+      button.setAttribute('aria-label', paused ? 'Retomar passagem automática' : 'Pausar passagem automática');
+      schedule(interval);
+    }
+
+    function step() {
+      const first = Array.from(track.children).find((n) => !n.hidden);
+      if (!first) return 0;
+      return first.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    }
+
+    const inUse = () =>
+      (canHover.matches && track.matches(':hover')) ||
+      track.classList.contains('dragging') ||
+      Boolean(track.querySelector(':focus-visible'));
+
+    function pass() {
+      const max = track.scrollWidth - track.clientWidth;
+
+      if (max > 2 && !document.hidden && !inUse()) {
+        const atEnd = track.scrollLeft >= max - 2;
+        ownScrollUntil = performance.now() + SETTLE;
+        track.scrollTo({ left: atEnd ? 0 : Math.min(track.scrollLeft + step(), max), behavior: 'smooth' });
+      }
+      schedule(interval);
+    }
+
+    button.addEventListener('click', () => setPaused(!paused));
+
+    /* rolagem fora da nossa janela = ação da pessoa */
+    track.addEventListener('scroll', () => {
+      if (performance.now() > ownScrollUntil) schedule(resume);
+    }, { passive: true });
+
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule(interval);
+    }, { threshold: 0.4 }).observe(track);
+
+    setPaused(false);
+    track._autoPass = { button };
   }
 
 
@@ -409,5 +485,5 @@ window.NUCLEO_WIDGETS = (function () {
     return profile;
   }
 
-  return { dots, lightbox, memberProfile };
+  return { dots, autoPass, lightbox, memberProfile };
 })();

@@ -14,46 +14,45 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/inner.css">
   <link rel="stylesheet" href="styles/polish.css">
   <link rel="stylesheet" href="styles/motion.css">
   <link rel="stylesheet" href="styles/carousel.css">
-  <link rel="stylesheet" href="styles/institucional.css">
+  <link rel="stylesheet" href="styles/nucleo.css">
 </head>
 <body data-root="">
+  <script src="javascript/theme.js"></script>
 
   <header class="site-header" id="top">
-    <div class="head-id">
-      <div class="wrap head-id-inner">
-        <a class="brand" href="index.html" aria-label="Núcleo de Robótica, IFMA Campus Santa Inês: início">
-          <img src="assets/logo-if-branco.png" alt="" width="81" height="109">
-          <span class="brand-text">
-            <small>Instituto Federal do Maranhão</small>
-            <strong>Núcleo de Robótica</strong>
-            <span>Campus Santa Inês</span>
-          </span>
-        </a>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-controls="main-nav" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Núcleo de Robótica, IFMA Campus Santa Inês: início">
+        <img src="assets/logo-if-branco.png" alt="" width="81" height="109">
+        <span class="brand-text">
+          <strong>Núcleo de Robótica</strong>
+          <span>IFMA Campus Santa Inês</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#noticias">Notícias</a>
+        <a href="conquistas.html">Conquistas</a>
+        <a href="competicoes.html">Competições</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="index.html#equipes">Equipes</a>
+        <a href="integrantes.html">Integrantes</a>
+        <a href="galeria.html">Galeria</a>
+      </nav>
+      <div class="theme-picker" role="group" aria-label="Tema do site">
+        <button class="theme-choice" type="button" data-theme-choice="ifma" aria-label="Tema IFMA" title="Tema IFMA"><i></i><span>IFMA</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="orion" aria-label="Tema Órion" title="Tema Órion"><i></i><span>Órion</span></button>
+        <button class="theme-choice" type="button" data-theme-choice="nexa" aria-label="Tema NEXA" title="Tema NEXA"><i></i><span>NEXA</span></button>
       </div>
-    </div>
-    <div class="head-nav">
-      <div class="wrap">
-        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
-          <a href="index.html">Início</a>
-          <a href="index.html#noticias">Notícias</a>
-          <a href="conquistas.html">Conquistas</a>
-          <a href="competicoes.html">Competições</a>
-          <a href="index.html#projetos">Projetos</a>
-          <a href="index.html#equipes">Equipes</a>
-          <a href="integrantes.html">Integrantes</a>
-          <a href="galeria.html">Galeria</a>
-        </nav>
-      </div>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-controls="main-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 

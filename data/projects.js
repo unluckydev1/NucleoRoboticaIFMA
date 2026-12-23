@@ -184,7 +184,7 @@ window.NUCLEO_DATA.projects = [
     { id: "tecnoarte", teams: ["orion"], category: "Extensão", title: "TecnoArte: O Despertar da Programação", status: "Em andamento",
       description: "Mangá educativo que ensina lógica de programação com raízes indígenas e aulas presenciais no IFMA Campus Santa Inês, com a participação de crianças e jovens da aldeia Guajajara próxima ao campus.",
       members: ["orion-carol", "orion-bruna", "orion-marjorie", "orion-davy", "orion-lucas", "orion-leonardo", "orion-ivylle", "orion-rynalde", "orion-angelo", "orion-ellen-cavalcante", "orion-ryan-kallebe", "orion-luis-alberto"],
-      image: "assets/tecnoarte/media/aula-2026-09-24-03.webp", imageAlt: "Encontro do projeto no IFMA Campus Santa Inês", imageCaption: "Encontro do projeto, 24 set. 2026", placeholder: "Registros das atividades de extensão", link: "",
+      thumb: "assets/projetos/tecnoarte-capa.webp", image: "assets/tecnoarte/media/aula-2026-09-24-03.webp", imageAlt: "Encontro do projeto no IFMA Campus Santa Inês", imageCaption: "Encontro do projeto, 24 set. 2026", placeholder: "Registros das atividades de extensão", link: "",
       mediaGalleryTitle: "Encontros na escola",
       mediaGalleryDescription: "As crianças e os jovens da comunidade Guajajara vêm ao IFMA Campus Santa Inês para participar das aulas e atividades do projeto.",
       mediaGallery: [

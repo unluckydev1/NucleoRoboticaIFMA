@@ -78,20 +78,6 @@
 
 /* ---------- página de uma competição ---------- */
 
-.back-link {
-  display: inline-block;
-  margin-bottom: 22px;
-
-  color: var(--accent-2);
-
-  font-size: 0.88rem;
-  font-weight: 500;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
 .cd {
   position: relative;
   display: grid;

@@ -225,7 +225,6 @@
 /* Página dedicada de projeto */
 .project-hero { position: relative; overflow: hidden; padding: clamp(64px, 10vw, 126px) 0 36px; color: #fff; background: radial-gradient(ellipse at 82% 18%, rgba(111, 197, 120, .27), transparent 38%), linear-gradient(130deg, #104923 0%, #17642d 55%, #0e3820 100%); }
 .project-hero-inner { position: relative; z-index: 1; }
-.project-back { display: inline-block; margin-bottom: 38px; color: rgba(255,255,255,.85); font-size: .9rem; }
 .project-hero h1 { max-width: 800px; color: #fff; font-size: clamp(2.7rem, 7vw, 5.6rem); line-height: .98; }
 .project-lead { max-width: 650px; margin: 22px 0 26px; color: rgba(255,255,255,.82); font-size: clamp(1rem, 2vw, 1.2rem); }
 .project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -262,7 +261,6 @@
   .gallery-collection .gal-item { max-width: 480px; justify-self: center; }
   .gal-cap { padding: 10px 12px 12px; }
   .project-hero { padding: 48px 0 28px; }
-  .project-back { margin-bottom: 30px; }
   .project-hero h1 { max-width: 100%; font-size: clamp(2.25rem, 11vw, 3.5rem); overflow-wrap: anywhere; }
   .project-lead { margin: 16px 0 20px; font-size: .98rem; }
   .project-meta { gap: 7px; }

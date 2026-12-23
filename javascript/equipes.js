@@ -22,6 +22,7 @@
     link.href = root + team.page;
     link.dataset.team = id;
     link.style.setProperty('--team', team.color);
+    link.style.setProperty('--team-ink', team.ink || '#FFFFFF');
 
     const content = el('div', 'eq-content');
     const logo = el('img', 'eq-logo');

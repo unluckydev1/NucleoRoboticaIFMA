@@ -38,10 +38,60 @@ a.team-card:hover { border-color: var(--accent); background: var(--card-hover); 
 @media (min-width: 861px) { a.team-card { padding: 16px 12px; } }
 
 /* Listas que crescem: "ver todas" e "mostrar mais". */
-.list-more { display: inline-block; margin-top: 24px; color: var(--accent-2); font-weight: 600; }
-.list-more::after { content: '→'; display: inline-block; margin-left: 6px; transition: transform .3s cubic-bezier(.22, .7, .2, 1); }
-.list-more:hover { text-decoration: underline; text-underline-offset: 4px; }
-.list-more:hover::after { transform: translateX(4px); }
+/* Link em destaque: contorno fino e seta em um quadrado que se preenche.
+   .list-more e .eq-cta avançam; .back-link e .project-back voltam. */
+.list-more,
+.back-link,
+.project-back,
+.eq-cta {
+  --go-ink: var(--ink);
+  --go-line: var(--line);
+  --go-fill: var(--accent);
+  --go-on-fill: var(--on-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  padding: 6px 6px 6px 18px;
+  border: 1px solid var(--go-line);
+  border-radius: var(--r);
+  color: var(--go-ink);
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: border-color .25s ease;
+}
+.list-more { margin-top: 28px; background: var(--bg-3); }
+.back-link,
+.project-back { padding: 6px 18px 6px 6px; margin-bottom: 26px; background: var(--bg-3); }
+
+:is(.list-more, .eq-cta)::after,
+:is(.back-link, .project-back)::before {
+  display: grid;
+  flex: 0 0 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: calc(var(--r) - 4px);
+  background: color-mix(in srgb, var(--accent-2) 18%, transparent);
+  color: var(--accent-2);
+  content: '→';
+  transition: background-color .25s ease, color .25s ease, transform .3s cubic-bezier(.22, .7, .2, 1);
+}
+:is(.back-link, .project-back)::before { content: '←'; }
+
+:is(.list-more, .back-link, .project-back):hover,
+.eq-panel:is(:hover, :focus-visible) .eq-cta { border-color: var(--go-fill); text-decoration: none; }
+:is(.list-more, .back-link, .project-back):hover::before,
+:is(.list-more, .back-link, .project-back):hover::after,
+.eq-panel:is(:hover, :focus-visible) .eq-cta::after { background: var(--go-fill); color: var(--go-on-fill); }
+.list-more:hover::after,
+.eq-panel:is(:hover, :focus-visible) .eq-cta::after { transform: translateX(3px); }
+:is(.back-link, .project-back):hover::before { transform: translateX(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.list-more, .eq-cta)::after,
+  :is(.back-link, .project-back)::before { transform: none !important; }
+}
 .list-more-btn { display: block; margin: 26px auto 0; }
 .list-more-btn[hidden] { display: none; }
 

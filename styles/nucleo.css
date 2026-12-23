@@ -327,8 +327,8 @@ a.team-card,
 /* ---------- onde competimos ---------- */
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.chips a { display: block; padding: 11px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-3); color: var(--ink); font-weight: 500; transition: border-color .25s ease, color .25s ease; }
-.chips a:hover { border-color: var(--accent); color: var(--accent-2); }
+.chips a { display: block; padding: 11px 18px; border-radius: var(--r); background: var(--bg-2); color: var(--ink); font-weight: 500; transition: background-color .25s ease, color .25s ease; }
+.chips a:hover { background: var(--accent); color: var(--on-accent); }
 
 
 /* ---------- o núcleo ---------- */
@@ -401,7 +401,6 @@ iframe#maps { aspect-ratio: 21 / 9; background: var(--line); opacity: 1; }
 .cd-no-photos { grid-template-columns: minmax(0, 1fr); }
 .cd-no-photos .cd-body { max-width: 72ch; }
 .cd-text h1 { color: var(--heading); }
-.back-link { font-size: 1rem; font-weight: 600; }
 
 .tl-content small { font-size: .9rem; letter-spacing: 0; text-transform: none; }
 .tl-content h3 { font-size: 1.3rem; }
@@ -412,7 +411,6 @@ iframe#maps { aspect-ratio: 21 / 9; background: var(--line); opacity: 1; }
 /* ---------- página de projeto ---------- */
 
 .project-hero { padding: clamp(36px, 5vw, 60px) 0; }
-.project-back { margin-bottom: 24px; color: var(--accent-2); font-size: 1rem; font-weight: 600; }
 .project-hero h1 { color: var(--heading); font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1; }
 .project-lead { margin: 18px 0 22px; color: var(--muted); }
 .project-team-tags,

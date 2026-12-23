@@ -128,35 +128,20 @@
 
 .eq-panel:last-child .eq-content p { margin-left: auto; }
 
-.eq-cta {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 6px;
-
-  font-size: 1rem;
-  font-weight: 600;
+/* forma em polish.css; aqui só as cores da equipe */
+.eq-panel .eq-cta {
+  --go-ink: #FFFFFF;
+  --go-line: rgba(255, 255, 255, .32);
+  --go-fill: var(--team);
+  --go-on-fill: var(--team-ink);
+  background: rgba(6, 8, 16, .82);
 }
-
-.eq-cta::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: var(--team);
-  content: '';
-  transform: scaleX(0.3);
-  transform-origin: left;
-  transition: transform 0.4s ease;
-}
-
-.eq-panel:last-child .eq-cta::after { transform-origin: right; }
+.eq-panel .eq-cta::after { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
 
 /* ---------- destaque ---------- */
 
 .eq-panel:is(:hover, :focus-visible)::before { opacity: 0.24; }
 .eq-panel:is(:hover, :focus-visible) .eq-logo { transform: scale(1.07); }
-.eq-panel:is(:hover, :focus-visible) .eq-cta::after { transform: scaleX(1); }
 
 .eq-split:has(.eq-panel:is(:hover, :focus-visible)) .eq-panel:not(:is(:hover, :focus-visible))::after {
   opacity: 0.5;
@@ -273,5 +258,4 @@
 
   .eq-panel:last-child .eq-logo,
   .eq-panel:last-child .eq-content p { margin-left: 0; }
-  .eq-panel:last-child .eq-cta::after { transform-origin: left; }
 }

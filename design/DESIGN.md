@@ -43,6 +43,7 @@ Ficam no início de `styles/nucleo.css`.
 - **Forma:** um círculo grande e suave na abertura, repetido menor nos cabeçalhos internos. O resto são linhas retas e cantos de 10 px.
 - **Cor:** verde do IFMA `#1F7A33` no topo, `#0F4A1E` no rodapé e nos títulos, vermelho em traços e datas. Órion e NEXA trocam a paleta inteira.
 - **Fonte:** Rajdhani nos títulos, a mesma das equipes; Inter nos textos.
+- **Links em destaque:** contorno fino e seta em um quadrado que se preenche (`.list-more`, `.eq-cta`, `.back-link`, `.project-back`, em `styles/polish.css`). Texto solto com seta não parecia clicável. O botão cheio fica só para a ação principal.
 - **Sombra:** só no cartão sob o mouse e em janelas por cima da página.
 
 ## Movimento

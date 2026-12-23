@@ -6,12 +6,6 @@
      Os itens são os filhos do trilho (os que estiverem com
      [hidden] são ignorados). Devolve { refresh() }.
 
-   NUCLEO_WIDGETS.autoPass(trilho, { interval, resume })
-     Avança o trilho um item por vez, em loop, enquanto ele estiver
-     visível. Qualquer rolagem do usuário (arrastar, tocar, bolinhas,
-     setas, teclado) reinicia a contagem: a "passada passiva" só volta
-     depois de `resume` ms sem interação.
-
    NUCLEO_WIDGETS.lightbox().open(lista, indice)
      Visualizador em tela cheia para ampliar fotos.
      lista = [{ src, caption, label }]  (sem src = espaço reservado)
@@ -109,61 +103,6 @@ window.NUCLEO_WIDGETS = (function () {
 
     refresh();
     return { refresh };
-  }
-
-
-  /* ---------- passada automática ---------- */
-
-  function autoPass(track, { interval = 2200, resume = 4500 } = {}) {
-    if (!('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const SETTLE = 800;   // duração máxima da rolagem suave iniciada por nós
-    const canHover = window.matchMedia('(hover: hover)');
-    let timer = 0;
-    let ownScrollUntil = 0;
-
-    const schedule = (delay) => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(pass, delay);
-    };
-
-    function step() {
-      const first = Array.from(track.children).find((n) => !n.hidden);
-      if (!first) return 0;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return first.offsetWidth + gap;
-    }
-
-    /* Mouse em cima ou foco por teclado: o usuário está usando a lista. */
-    const inUse = () =>
-      (canHover.matches && track.matches(':hover')) ||
-      track.classList.contains('dragging') ||
-      Boolean(track.querySelector(':focus-visible'));
-
-    function pass() {
-      const max = track.scrollWidth - track.clientWidth;
-
-      if (max > 2 && !document.hidden && !inUse()) {
-        const atEnd = track.scrollLeft >= max - 2;
-        ownScrollUntil = performance.now() + SETTLE;
-        track.scrollTo({
-          left: atEnd ? 0 : Math.min(track.scrollLeft + step(), max),
-          behavior: 'smooth'
-        });
-      }
-      schedule(interval);
-    }
-
-    /* rolagem fora da nossa janela = ação do usuário */
-    track.addEventListener('scroll', () => {
-      if (performance.now() > ownScrollUntil) schedule(resume);
-    }, { passive: true });
-
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) schedule(interval);
-      else window.clearTimeout(timer);
-    }).observe(track);
   }
 
 
@@ -470,5 +409,5 @@ window.NUCLEO_WIDGETS = (function () {
     return profile;
   }
 
-  return { dots, autoPass, lightbox, memberProfile };
+  return { dots, lightbox, memberProfile };
 })();

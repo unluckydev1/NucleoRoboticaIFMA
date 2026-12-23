@@ -19,6 +19,7 @@
     'javascript/render.js'
   ];
   const pages = {
+    notfound: ['javascript/common.js'],
     home: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/equipes.js', 'javascript/common.js', 'javascript/motion.js'],
     competition: ['javascript/blocos.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/competicao.js'],
     competitions: ['javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/competicoes.js'],
@@ -30,9 +31,11 @@
     orion: ['javascript/common.js', 'javascript/motion.js', 'javascript/stars.js', 'javascript/carousel.js']
   };
 
-  async function load(path) {
-    await new Promise((resolve, reject) => {
+  /* async = false: os arquivos baixam ao mesmo tempo e executam na ordem da lista */
+  function load(path) {
+    return new Promise((resolve, reject) => {
       const script = document.createElement('script');
+      script.async = false;
       script.src = `${root}${path}`;
       script.onload = resolve;
       script.onerror = () => reject(new Error(`Não foi possível carregar ${path}`));
@@ -40,9 +43,25 @@
     });
   }
 
+  /* listas que ficaram vazias porque um arquivo não chegou */
+  function warnEmptyLists() {
+    document.querySelectorAll('[data-list]:empty, #comp-grid:empty, #ach-list:empty, #comp-page:empty').forEach((box) => {
+      const note = document.createElement('p');
+      note.className = 'load-error';
+      note.textContent = 'Não foi possível carregar esta parte. Verifique a conexão e atualize a página.';
+      box.appendChild(note);
+    });
+  }
+
+  const files = page === 'notfound' ? pages.notfound : [...sharedCore, ...(pages[page] || [])];
+
+  document.documentElement.classList.add('is-loading');
   try {
-    for (const path of [...sharedCore, ...(pages[page] || [])]) await load(path);
+    await Promise.all(files.map(load));
   } catch (error) {
     console.error('Falha ao iniciar os scripts desta página.', error);
+    warnEmptyLists();
+  } finally {
+    document.documentElement.classList.remove('is-loading');
   }
 })();

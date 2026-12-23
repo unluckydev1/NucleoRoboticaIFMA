@@ -1,5 +1,5 @@
 /* Aparência compartilhada para controles e quadros de carrossel do site. */
-:is(.comp-btn, .cd-btn, .gallery-arrow, .project-media-arrow) {
+:is(.comp-btn, .cd-btn, .gallery-arrow) {
   display: grid;
   flex: 0 0 42px;
   width: 42px;
@@ -15,16 +15,16 @@
   cursor: pointer;
   transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-:is(.comp-btn, .cd-btn, .gallery-arrow, .project-media-arrow) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:is(.comp-btn, .cd-btn, .gallery-arrow, .project-media-arrow):hover:not(:disabled) {
+:is(.comp-btn, .cd-btn, .gallery-arrow) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:is(.comp-btn, .cd-btn, .gallery-arrow):hover:not(:disabled) {
   transform: translateY(-1px) scale(1.04);
   border-color: var(--accent, var(--green, #3d5940));
   background: var(--accent, var(--green, #3d5940));
   color: var(--ink-on-accent, #fffaf0);
 }
-:is(.comp-btn, .cd-btn, .gallery-arrow, .project-media-arrow):focus-visible,
-:where(.comp-dot, .cd-dot, .gallery-dot, .project-media-dot):focus-visible { outline: 3px solid var(--accent, var(--green, #3d5940)); outline-offset: 3px; }
-:is(.comp-btn, .cd-btn, .gallery-arrow, .project-media-arrow):disabled { opacity: .38; cursor: default; pointer-events: none; }
+:is(.comp-btn, .cd-btn, .gallery-arrow):focus-visible,
+:where(.comp-dot, .cd-dot, .gallery-dot):focus-visible { outline: 3px solid var(--accent, var(--green, #3d5940)); outline-offset: 3px; }
+:is(.comp-btn, .cd-btn, .gallery-arrow):disabled { opacity: .38; cursor: default; pointer-events: none; }
 .cd-btn:disabled { opacity: .38; pointer-events: none; }
 
 :where(.cd-dots, .gallery-dots) { display: flex; align-items: center; justify-content: center; gap: 0; }
@@ -33,10 +33,6 @@
 .gallery-dot::after { content: ''; width: 8px; height: 8px; border-radius: 99px; background: var(--accent-dim, rgba(61,89,64,.35)); transition: width .25s ease, background-color .2s ease; }
 .gallery-dot[aria-current="true"] { background: transparent; transform: none; }
 .gallery-dot[aria-current="true"]::after { width: 14px; background: var(--accent-2, var(--red, #ab2a28)); }
-.project-media-dot { display: grid; flex: 0 0 16px; width: 16px; height: 16px; place-items: center; background: transparent; opacity: 1; }
-.project-media-dot::after { content: ''; width: 8px; height: 8px; border-radius: 99px; background: var(--accent-dim, #aaa); transition: width .25s ease, background-color .2s ease; }
-.project-media-dot[aria-current="true"] { width: 16px; height: 16px; border-radius: 0; background: transparent; opacity: 1; }
-.project-media-dot[aria-current="true"]::after { width: 14px; background: var(--accent-2, var(--green, #3d5940)); }
 .cd-dot.is-active::after, .comp-dot.is-active::after { width: 14px; }
 
 /* Uma moldura estável e sem cortes em todas as galerias de imagem. */
@@ -74,12 +70,12 @@
 .gallery-slide figcaption { max-width: none; }
 
 @media (max-width: 640px) {
-  :is(.comp-btn, .cd-btn, .gallery-arrow, .project-media-arrow) { flex-basis: 38px; width: 38px; height: 38px; }
+  :is(.comp-btn, .cd-btn, .gallery-arrow) { flex-basis: 38px; width: 38px; height: 38px; }
   .project-media-slider .comp-carousel { gap: 6px; }
   .gallery-slide { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.comp-btn, .cd-btn, .gallery-arrow, .project-media-arrow), .gallery-dot::after, .project-media-dot::after { transition: none; }
+  :is(.comp-btn, .cd-btn, .gallery-arrow), .gallery-dot::after { transition: none; }
 }
 
 

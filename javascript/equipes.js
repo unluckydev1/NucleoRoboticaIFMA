@@ -17,7 +17,7 @@
   const root = document.body.dataset.root || '';
   const effects = window.NUCLEO_FX || {};
 
-  function panel([id, team], index) {
+  function panel([id, team]) {
     const link = el('a', 'eq-panel');
     link.href = root + team.page;
     link.dataset.team = id;
@@ -34,10 +34,7 @@
       el('span', 'eq-cta', 'Conhecer a equipe')
     );
 
-    const number = el('span', 'eq-index', String(index + 1).padStart(2, '0'));
-    number.setAttribute('aria-hidden', 'true');
-
-    link.append(number, content);
+    link.append(content);
 
     if (effects[team.effect]) {
       const isCanvas = team.effect === 'circuit';
@@ -50,7 +47,7 @@
   }
 
   const entries = Object.entries(D.teams);
-  entries.forEach((entry, index) => host.appendChild(panel(entry, index)));
+  entries.forEach((entry) => host.appendChild(panel(entry)));
 
   /* os efeitos medem o próprio elemento, então só entram depois que ele está na página */
   entries.forEach(([id, team]) => {

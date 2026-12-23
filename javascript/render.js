@@ -132,8 +132,7 @@
       typeof i === 'string' ? { src: i, caption: '' } : i
     );
 
-  /* arrastar com o mouse (toque usa a rolagem nativa), dica de que há mais
-     e passada automática em loop (widgets.js: autoPass) */
+  /* arrastar com o mouse (toque usa a rolagem nativa) e dica de que há mais */
   function dragScroll(track, { fade = true } = {}) {
     let down = false;
     let drag = false;
@@ -144,7 +143,6 @@
 
     track.classList.add('drag-row');
     track.addEventListener('dragstart', (e) => e.preventDefault());
-    if (W) W.autoPass(track);
 
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -260,30 +258,19 @@
     /* mais recentes primeiro; a lista inteira fica em competicoes.html */
     const sorted = byYearDesc(allItems);
 
-    /* home: etiquetas simples (cada uma leva à página da competição) */
+    /* home: índice com nome e anos (cada linha leva à página da competição) */
     if (!team) {
-      const max = limitOf('competitionsHomeLimit', 10);
-      const items = sorted.slice(0, max);
-      const ul = el('ul', 'chips');
+      const ul = el('ul', 'comp-index');
 
-      items.forEach((c) => {
+      sorted.slice(0, limitOf('competitionsHomeLimit', 10)).forEach((c) => {
         const li = el('li');
-        const a = el('a', '', c.short || c.name);
-
+        const a = el('a');
         a.href = compHref(c);
         a.title = c.name;
-
+        a.append(el('span', '', c.short || c.name), el('small', '', compYears(c).join(', ')));
         li.appendChild(a);
         ul.appendChild(li);
       });
-
-      if (sorted.length > items.length) {
-        const li = el('li', 'chip-more');
-        const a = el('a', '', `+${sorted.length - items.length} competições`);
-        a.href = `${root}competicoes.html`;
-        li.appendChild(a);
-        ul.appendChild(li);
-      }
 
       box.appendChild(ul);
       return;
@@ -360,6 +347,30 @@
     return li;
   }
 
+  /* Home: colocação em destaque, resultado e equipe em uma linha. */
+  function podiumItem(a) {
+    const li = el('li');
+    const place = el('span', 'podium-place', a.place ? `${a.place}º` : '');
+    if (a.place) place.setAttribute('aria-label', `${a.place}º lugar`);
+
+    const body = el('div', 'podium-body');
+    const h3 = el('h3');
+    const title = String(a.title || '').replace(/^\d+º lugar\s*:\s*/, '');
+    const comp = a.competition && compIndex[a.competition];
+    if (comp) {
+      const link = el('a', '', title);
+      link.href = compHref(comp);
+      h3.appendChild(link);
+    } else {
+      h3.textContent = title;
+    }
+    body.appendChild(h3);
+    if (a.description) body.appendChild(el('p', '', a.description));
+
+    li.append(place, body, el('span', 'podium-meta', [teamName(a.team), a.year].filter(Boolean).join(', ')));
+    return li;
+  }
+
   /* Home e páginas das equipes mostram só os destaques mais recentes
      (limites em settings); a lista completa fica em conquistas.html. */
   function renderAchievements(box, allItems, opts = {}) {
@@ -374,8 +385,10 @@
     const max = limitOf(team ? 'achievementsTeamLimit' : 'achievementsHomeLimit', team ? 5 : 6);
     const items = pool.slice(0, max);
 
-    const ul = el('ul', 'timeline');
-    items.forEach((a) => ul.appendChild(achievementItem(a, { showTeam: !team, noLinks: opts.noLinks })));
+    const ul = el('ul', team ? 'timeline' : 'podium');
+    items.forEach((a) => ul.appendChild(team
+      ? achievementItem(a, { noLinks: opts.noLinks })
+      : podiumItem(a)));
     box.appendChild(ul);
 
     if (allItems.length > items.length) {
@@ -525,8 +538,6 @@
         info.appendChild(el('p', 'mem-meta', [t.name, level].filter(Boolean).join(', ')));
 
         card.append(avatar(m), info);
-        const icons = roleIcons(m);
-        if (icons) card.appendChild(icons);
         grid.appendChild(card);
       });
 
@@ -537,19 +548,26 @@
 
     /* home e páginas das equipes: cartões que levam ao integrante.
        Há um limite (settings.memberLimit ou data-limit): o que passar
-       dele fica fora; a lista é arrastável e o botão "ver todos" leva à
-       página completa. Na home, as equipes se alternam para que o corte
-       não deixe uma delas de fora. */
+       dele fica fora e o link "ver todos" leva à página completa. Na home,
+       cada equipe tem lugar garantido para que o corte não deixe uma de fora. */
     const limit =
       Number(box.dataset.limit) || (D.settings || {}).memberLimit || 8;
 
-    const grid = el('div', 'team-grid');
+    const grid = el('div', team ? 'team-grid' : 'people-grid');
 
-    orderedItems.slice(0, limit).forEach((m) => {
+    let chosen = orderedItems.slice(0, limit);
+    if (!team) {
+      const reserved = new Set(Object.keys(D.teams)
+        .flatMap((id) => orderedItems.filter((m) => m.team === id).slice(0, 2)));
+      orderedItems.forEach((m) => { if (reserved.size < limit) reserved.add(m); });
+      chosen = orderedItems.filter((m) => reserved.has(m)).slice(0, limit);
+    }
+
+    chosen.forEach((m) => {
       const href =
         `${root}integrantes.html${team ? `?equipe=${team}` : ''}#${memberId.get(m)}`;
 
-      const card = el('a', 'team-card');
+      const card = el('a', team ? 'team-card' : 'person');
       card.href = href;
       card.setAttribute('aria-label', `Ver ${m.name} em Integrantes`);
       card.setAttribute('aria-haspopup', 'dialog');
@@ -570,6 +588,7 @@
     });
 
     box.appendChild(grid);
+    if (!team) return;
     dragScroll(grid);
     if (W) W.dots(grid, { host: box });
   }
@@ -583,7 +602,7 @@
       .toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
-  /* imagem ou espaço reservado (sem "image" no data.js) */
+  /* imagem, ou o título no lugar dela quando o item não tem foto */
   function media(cls, src, label) {
     const box = el('div', cls);
 
@@ -607,44 +626,35 @@
       return;
     }
 
-    const grid = el('div', 'news-grid');
+    /* a primeira notícia da lista é a manchete; as seguintes ficam ao lado */
+    const layout = el('div', 'news-layout');
+    const rest = el('div', 'news-rest');
 
-    items.forEach((n) => {
-      const card = el('article', 'news-card');
-      card.tabIndex = 0;
-      card.setAttribute('role', 'group');
-      card.setAttribute('aria-label', `Ampliar notícia: ${n.title}`);
+    items.forEach((n, i) => {
+      const lead = i === 0;
+      const comp = n.competition && compIndex[n.competition];
+      const href = n.link || (comp ? compHref(comp) : '');
+      const card = el('article', lead ? 'news-lead' : 'news-item');
 
-      const body = el('div', 'news-body');
-      if (n.date) body.appendChild(el('span', 'news-date', fmtDate(n.date)));
-      body.appendChild(el('h3', '', n.title));
-      if (n.summary) body.appendChild(el('p', '', n.summary));
-      body.appendChild(el('span', 'card-more', 'Ampliar notícia'));
+      if (n.image) card.appendChild(media('news-media', n.image, ''));
+      if (n.date) card.appendChild(el('p', 'news-date', fmtDate(n.date)));
 
-      card.append(media('news-media', n.image, 'Notícia'), body);
-      const enlarge = () => {
-        if (!W) return;
-        const caption = [n.title, n.summary].filter(Boolean).join('\n\n');
-        W.lightbox().open([{ src: n.image ? root + n.image : '', caption, label: fmtDate(n.date) }]);
-      };
-      card.addEventListener('click', enlarge);
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); enlarge(); }
-      });
-      if (n.link) {
-        const external = el('a', 'news-external', 'Abrir notícia completa');
-        external.href = n.link;
-        external.target = '_blank';
-        external.rel = 'noopener noreferrer';
-        external.addEventListener('click', (event) => event.stopPropagation());
-        card.appendChild(external);
+      const h3 = el('h3');
+      if (href) {
+        const link = el('a', '', n.title);
+        link.href = href;
+        if (n.link) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+        h3.appendChild(link);
+      } else {
+        h3.textContent = n.title;
       }
-      grid.appendChild(card);
+      card.appendChild(h3);
+      if (n.summary) card.appendChild(el('p', 'news-summary', n.summary));
+      (lead ? layout : rest).appendChild(card);
     });
 
-    box.appendChild(grid);
-    dragScroll(grid);
-    if (W) W.dots(grid, { host: box });
+    if (rest.children.length) layout.appendChild(rest);
+    box.appendChild(layout);
   }
 
   function renderProjects(box, items) {
@@ -653,43 +663,27 @@
       return;
     }
 
-    const grid = el('div', 'proj-grid');
+    const grid = el('div', 'proj-tiles');
 
     items.forEach((p) => {
-      const card = el('a', 'proj-card');
-      const projectId = p.id || slug(p.title);
-      card.href = `${root}projeto.html?p=${encodeURIComponent(projectId)}`;
-      card.setAttribute('aria-label', `Conheça o projeto ${p.title}`);
+      const card = el('a', 'proj-tile');
+      card.href = `${root}projeto.html?p=${encodeURIComponent(p.id || slug(p.title))}`;
 
-      /* tipo do projeto acima do título; equipes e situação em uma linha só de texto */
-      const body = el('div', 'proj-body');
-      if (p.category) body.appendChild(el('span', 'proj-kicker', p.category));
+      const body = el('div', 'proj-tile-body');
       body.appendChild(el('h3', '', p.title));
       if (p.description) body.appendChild(el('p', '', p.description));
+      const facts = [p.category, toArray(p.teams || p.team || []).filter(Boolean).map(teamName).join(' e '), p.status];
+      body.appendChild(el('span', 'proj-facts', facts.filter(Boolean).join(', ')));
 
-      const meta = el('div', 'proj-meta');
-      toArray(p.teams || p.team || []).filter(Boolean).forEach((id) => {
-        const t = D.teams[id] || {};
-        const label = el('span', 'proj-team', t.name || id);
-        if (t.color) label.style.setProperty('--dot', t.color);
-        meta.appendChild(label);
-      });
-      if (p.status) meta.appendChild(el('span', 'proj-status', p.status));
-      if (meta.children.length) body.appendChild(meta);
-
-      const cover = media('proj-media', p.image, 'Projeto');
-      if (projectId === 'carro-autonomo') cover.classList.add('proj-media-carro-autonomo');
-      card.append(cover, body, el('span', 'card-more', 'Ver projeto'));
+      card.append(media('proj-media', p.thumb || p.image, p.title), body);
       grid.appendChild(card);
     });
 
     box.appendChild(grid);
-    dragScroll(grid);
-    if (W) W.dots(grid, { host: box });
   }
 
   /* galeria: na página Galeria há uma coleção em grade; nos demais
-     pontos há um carrossel. Clicar numa foto amplia. Na home só as primeiras
+     páginas das equipes há um carrossel. Clicar numa foto amplia. Na home só as primeiras
      (settings.galleryHomeLimit). O filtro por ano fica em galeria.js,
      que usa box._gallery.apply(). */
   function renderGallery(box, items) {
@@ -698,8 +692,9 @@
       return;
     }
 
-    const page = box.dataset.view === 'page';
-    const limit = page
+    const full = box.dataset.view === 'page';
+    const page = full || !team;   // grade na página Galeria e na home; carrossel nas equipes
+    const limit = full
       ? Infinity
       : Number(box.dataset.limit) || (D.settings || {}).galleryHomeLimit || 8;
 
@@ -717,8 +712,7 @@
       item.type = 'button';
       item.setAttribute('aria-label', `Ampliar foto${g.caption ? `: ${g.caption}` : ''}`);
 
-      const m = media('gal-media', g.src, g.caption || 'Foto');
-      m.appendChild(el('span', 'gal-zoom', 'Ampliar'));
+      const m = media('gal-media', g.thumb || g.src, g.caption || 'Foto');
 
       const cap = el('div', 'gal-cap');
       if (g.year) cap.appendChild(el('span', 'gal-year', g.year));
@@ -801,9 +795,9 @@
     requestAnimationFrame(arrows);
 
     /* na home, leva à página completa */
-    if (!page) {
+    if (!full) {
       const cta = el('div', 'section-cta');
-      const a = el('a', 'btn btn-primary', 'Ver galeria completa');
+      const a = el('a', 'list-more', 'Ver galeria completa');
       a.href = `${root}galeria.html`;
       cta.appendChild(a);
       box.appendChild(cta);
@@ -829,8 +823,9 @@
       return;
     }
 
-    const list = name === 'gallery' && team
-      ? D.gallery.filter((item) => toArray(item.equipe || []).includes(team))
+    /* itens da galeria sem foto ficam guardados em data/gallery.js até ter "src" */
+    const list = name === 'gallery'
+      ? D.gallery.filter((item) => item.src && (!team || toArray(item.equipe || []).includes(team)))
       : pick(D[name]);
     try {
       renderers[name](box, list);

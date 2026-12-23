@@ -27,7 +27,7 @@
   document.getElementById('project-status').textContent = project.status || '';
   if (project.id === 'robo-resgate') {
     const download = el('a', 'btn btn-primary project-download-link', 'Baixar resumo expandido (DOCX)');
-    download.href = `${document.body.dataset.root || ''}assets/projetos/orion-turtle/resumo_expandido.docx`;
+    download.href = `${document.body.dataset.root || ''}assets/projetos/orion-turtle/resumo-expandido.docx`;
     download.download = 'resumo_expandido.docx';
     document.querySelector('.project-meta')?.after(download);
   }

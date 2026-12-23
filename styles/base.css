@@ -8,7 +8,6 @@
 }
 
 
-
 /* =========================================================
    RESET / BASE
    ========================================================= */
@@ -473,8 +472,6 @@ a {
   margin: 0 auto 22px;
 
 
-
-
 }
 
 .hero .tag {
@@ -548,13 +545,6 @@ a {
   color: var(--ink);
 
   font-size: 1.9rem;
-}
-
-.section-note {
-  margin-top: -14px;
-  margin-bottom: 30px;
-
-  font-size: 0.9rem;
 }
 
 
@@ -1040,9 +1030,7 @@ a.comp-card:hover .comp-more,
 
 /* lista de integrantes: uma fileira; passou do que cabe, arrasta (ver .drag-row).
    Com mais itens que colunas, o próximo cartão "espia" na borda (dica de arraste). */
-.team-grid,
-.news-grid,
-.proj-grid {
+.team-grid {
   --base: 4;       /* cartões inteiros visíveis */
   --peek: 0;       /* fração extra do próximo cartão, quando há mais (is-overflow) */
   --cols: calc(var(--base) + var(--peek));
@@ -1620,14 +1608,6 @@ button.member-deck-more:focus-visible {
    APOIO
    ========================================================= */
 
-.support-line {
-  color: var(--ink);
-
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
 
 /* =========================================================
    FOOTER
@@ -1639,16 +1619,6 @@ button.member-deck-more:focus-visible {
   background: var(--bg);
 
   border-top: 1px solid var(--line);
-}
-
-.footer-grid {
-  display: grid;
-
-  grid-template-columns: 500px 1fr;
-
-  gap: 70px;
-
-  padding-bottom: 44px;
 }
 
 
@@ -1669,30 +1639,8 @@ iframe#maps {
 
 /* ---------- conteúdo direito ---------- */
 
-.footer-content {
-  display: flex;
-  flex-direction: column;
-
-  align-self: stretch;
-  justify-self: stretch;
-
-  justify-content: space-between;
-
-  padding: 36px 0 4px;
-}
-
 
 /* ---------- redes ---------- */
-
-.footer-social {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.footer-social .eyebrow {
-  margin-bottom: 12px;
-}
 
 .footer-links {
   display: flex;
@@ -1873,19 +1821,6 @@ iframe#maps {
 
   /* ---------- footer ---------- */
 
-  .footer-grid {
-    grid-template-columns: 1fr;
-
-    gap: 40px;
-  }
-
-  .footer-content {
-    padding: 0;
-
-    gap: 40px;
-  }
-
-  .footer-social,
   .footer-links {
     align-items: flex-start;
   }
@@ -1932,10 +1867,6 @@ iframe#maps {
   .team-grid {
     --base: 2;
     --gap: 12px;
-  }
-
-  .footer-grid {
-    gap: 32px;
   }
 }
 
@@ -2115,9 +2046,7 @@ a.team-card:hover h3 {
 }
 
 
-.team-grid.is-overflow,
-.news-grid.is-overflow,
-.proj-grid.is-overflow {
+.team-grid.is-overflow {
   --peek: 0.3;
 }
 

@@ -5,61 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conheça quem integra as equipes do Núcleo de Robótica do IFMA Campus Santa Inês, e filtre por equipe, nível ou função.">
   <title>Integrantes, Núcleo de Robótica IFMA Santa Inês</title>
-  <link rel="icon" href="assets/orion/logo_roundness.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Integrantes, Núcleo de Robótica IFMA Santa Inês">
+  <meta property="og:description" content="Conheça quem integra as equipes do Núcleo de Robótica do IFMA Campus Santa Inês, e filtre por equipe, nível ou função.">
+  <meta property="og:image" content="https://unluckydev1.github.io/NucleoRoboticaIFMA/assets/home/abertura.webp">
+  <link rel="icon" href="assets/logo-nucleo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/home.css">
   <link rel="stylesheet" href="styles/inner.css">
   <link rel="stylesheet" href="styles/integrantes.css">
   <link rel="stylesheet" href="styles/polish.css">
   <link rel="stylesheet" href="styles/motion.css">
-  <link rel="stylesheet" href="styles/theme-switcher.css">
   <link rel="stylesheet" href="styles/carousel.css">
+  <link rel="stylesheet" href="styles/institucional.css">
 </head>
 <body data-root="">
 
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
   <header class="site-header" id="top">
-    <div class="wrap header-inner">
-
-      <a class="brand" href="index.html" aria-label="Núcleo de Robótica: início">
-        <span class="mark" aria-hidden="true"></span>
-        <span>Núcleo de Robótica</span>
-      </a>
-
-      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
-        <a href="index.html">Núcleo</a>
-        <a href="index.html#equipes">Equipes</a>
-        <a href="competicoes.html">Competições</a>
-        <a href="index.html#conquistas">Conquistas</a>
-        <a href="galeria.html">Galeria</a>
-        <a href="integrantes.html" aria-current="page">Integrantes</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="theme-picker" role="group" aria-label="Tema">
-          <button class="theme-choice" type="button" data-theme-choice="orion" aria-label="Tema Órion" aria-pressed="false"><span class="theme-swatch theme-swatch-orion" aria-hidden="true"></span></button>
-          <button class="theme-choice" type="button" data-theme-choice="nexa" aria-label="Tema NEXA" aria-pressed="false"><span class="theme-swatch theme-swatch-nexa" aria-hidden="true"></span></button>
-        </div>
+    <div class="head-id">
+      <div class="wrap head-id-inner">
+        <a class="brand" href="index.html" aria-label="Núcleo de Robótica, IFMA Campus Santa Inês: início">
+          <img src="assets/logo-if-branco.png" alt="" width="81" height="109">
+          <span class="brand-text">
+            <small>Instituto Federal do Maranhão</small>
+            <strong>Núcleo de Robótica</strong>
+            <span>Campus Santa Inês</span>
+          </span>
+        </a>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-controls="main-nav" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
-
+    </div>
+    <div class="head-nav">
+      <div class="wrap">
+        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+          <a href="index.html">Início</a>
+          <a href="index.html#noticias">Notícias</a>
+          <a href="conquistas.html">Conquistas</a>
+          <a href="competicoes.html">Competições</a>
+          <a href="index.html#projetos">Projetos</a>
+          <a href="index.html#equipes">Equipes</a>
+          <a href="integrantes.html" aria-current="page">Integrantes</a>
+          <a href="galeria.html">Galeria</a>
+        </nav>
+      </div>
     </div>
   </header>
 
 
-  <main>
+  <main id="conteudo">
 
     <section class="page-head">
       <div class="wrap">
-        <p class="eyebrow rise">Pessoas</p>
-        <h1 class="rise" style="--d:.06s">Integrantes</h1>
-        <p class="rise" style="--d:.12s">
+        <h1>Integrantes</h1>
+        <p>
           Conheça quem integra as equipes e as áreas em que cada pessoa atua.
           Use os filtros para encontrar integrantes por equipe, nível ou função.
         </p>
@@ -67,7 +73,7 @@
     </section>
 
 
-    <section class="section" style="padding-top:28px">
+    <section class="section">
       <div class="wrap">
 
         <div class="filters" id="filters" aria-label="Filtros de integrantes"></div>
@@ -81,23 +87,42 @@
       </div>
     </section>
 
+    <noscript><p class="wrap load-error">As listas desta página precisam de JavaScript. Ative-o no navegador para ver o conteúdo completo.</p></noscript>
   </main>
 
 
-  <footer class="site-footer">
-    <div class="wrap footer-simple">
-      <div class="footer-brand">
-        <div>
-          <strong>Núcleo de Robótica</strong>
-          <span>IFMA Campus Santa Inês, Maranhão</span>
-        </div>
+  <footer id="contato" class="site-footer">
+    <div class="wrap foot-grid">
+      <div class="foot-id">
+        <img src="assets/logo-if-branco.png" alt="" width="81" height="109" loading="lazy">
+        <p><strong>Núcleo de Robótica</strong>IFMA Campus Santa Inês, Maranhão</p>
       </div>
-      <div class="footer-links">
-        <a href="index.html#equipes">Voltar ao Núcleo</a>
+      <nav class="foot-col" aria-label="Rodapé">
+        <h2>Núcleo</h2>
+        <a href="conquistas.html">Conquistas</a>
+        <a href="competicoes.html">Competições</a>
+        <a href="integrantes.html">Integrantes</a>
+        <a href="galeria.html">Galeria</a>
+      </nav>
+      <div class="foot-col">
+        <h2>Equipes</h2>
+        <a href="equipes/orion/index.html">Robotic Órion</a>
+        <a href="equipes/nexa/index.html">NEXA 404</a>
+      </div>
+      <div class="foot-col">
+        <h2>Instagram</h2>
+        <a href="https://www.instagram.com/ifma.santaines/" target="_blank" rel="noopener noreferrer">@ifma.santaines</a>
+        <a href="https://www.instagram.com/robotic_orion.sti/" target="_blank" rel="noopener noreferrer">@robotic_orion.sti</a>
+        <a href="https://www.instagram.com/nexa404_sin/" target="_blank" rel="noopener noreferrer">@nexa404_sin</a>
+      </div>
+      <div class="foot-col">
+        <h2>Campus</h2>
+        <a href="https://santaines.ifma.edu.br/" target="_blank" rel="noopener noreferrer">Site do Campus Santa Inês</a>
+        <a href="https://portal.ifma.edu.br/" target="_blank" rel="noopener noreferrer">Portal do IFMA</a>
       </div>
     </div>
-    <div class="wrap footer-bottom">
-      <span>© <span id="year"></span> Núcleo de Robótica</span>
+    <div class="foot-end">
+      <div class="wrap">© <span id="year">2026</span> Núcleo de Robótica, IFMA Campus Santa Inês</div>
     </div>
   </footer>
   <script src="javascript/loader.js" data-root="" data-page="members"></script>

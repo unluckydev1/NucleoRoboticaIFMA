@@ -21,55 +21,37 @@
   let limit = pageSize;
   const cats = D.categories || {};
 
-  /* ---------- cartão: foto em cima; Nome / Categoria embaixo ---------- */
+  /* ---------- cartão: nome, anos, modalidades e integrantes ---------- */
 
   function card(c) {
     const a = el('article', 'cp-card');
-    const link = el('a', 'cp-main-link');
-    link.href = U.compHref(c);
-    link.setAttribute('aria-label', `${c.name}: ver detalhes`);
-
-    const media = el('div', 'cp-media');
     const cover = c.cover || (U.compImages(c)[0] || {}).src;
 
     if (cover) {
+      const media = el('div', 'cp-media');
       const img = el('img');
       img.src = U.root + cover;
       img.alt = '';
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
-    } else {
-      const placeholder = el('div', 'cp-ph');
-      placeholder.appendChild(el('span', 'cp-ph-title', c.short || c.name));
-      media.appendChild(placeholder);
+      a.appendChild(media);
     }
 
-    const info = el('div', 'cp-info');
+    const head = el('div', 'cp-head');
+    const title = el('h2');
+    const link = el('a', '', c.short || c.name);
+    link.href = U.compHref(c);
+    link.setAttribute('aria-label', `${c.name}: ver detalhes`);
+    title.appendChild(link);
+    head.append(title, el('span', 'cp-years', U.compYears(c).join(', ')));
+    a.appendChild(head);
 
-    const nameRow = el('div', 'cp-row');
-    nameRow.append(el('b', '', 'Nome'), el('span', '', c.short || c.name));
-    info.appendChild(nameRow);
+    if (c.description) a.appendChild(el('p', 'cp-desc', c.description));
 
-    const categoryNames = U.compCategories(c).map((k) => cats[k] || k);
-    if (categoryNames.length) {
-      const details = el('details', 'cp-categories');
-      details.appendChild(el('summary', '', `${categoryNames.length} ${categoryNames.length === 1 ? 'modalidade' : 'modalidades'}`));
-      const list = el('div', 'cp-category-list');
-      categoryNames.forEach((name) => list.appendChild(el('span', 'cp-category-chip', name)));
-      details.appendChild(list);
-      info.appendChild(details);
-    }
-    const years = U.compYears(c);
-    if (years.length) {
-      const row = el('div', 'cp-row');
-      row.append(el('b', '', 'Ano'), el('span', '', years.join(', ')));
-      info.appendChild(row);
-    }
+    const names = U.compCategories(c).map((k) => cats[k] || k);
+    if (names.length) a.appendChild(el('p', 'cp-cats', `Modalidades: ${names.join(', ')}`));
 
-    link.title = c.name;
-    link.append(media);
-    a.append(link, info);
     U.memberDeck(a, c.teams || c.team, { memberIds: c.members });
     return a;
   }

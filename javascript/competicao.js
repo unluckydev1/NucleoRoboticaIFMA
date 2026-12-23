@@ -44,12 +44,7 @@
     const images = U.compImages(c);
     const wrap = el('div', 'cd-gallery');
 
-    if (!images.length) {
-      const ph = el('div', 'cd-empty');
-      ph.append(el('strong', '', c.short || c.name), el('span', '', 'Fotos da equipe em breve'));
-      wrap.appendChild(ph);
-      return wrap;
-    }
+    if (!images.length) return null;
 
     const track = el('div', 'cd-track');
     track.tabIndex = 0;
@@ -128,7 +123,6 @@
   function details() {
     const col = el('div', 'cd-text');
 
-    col.appendChild(el('p', 'eyebrow', 'Competição'));
     col.appendChild(el('h1', '', c.name));
 
     /* equipes, ano e categorias */
@@ -184,6 +178,7 @@
       const content = el('div', 'tl-content');
       const dot = el('span', 'tl-dot');
       dot.setAttribute('aria-hidden', 'true');
+      if (a.place) dot.dataset.place = String(a.place);
       const label = [U.teamName(a.team), a.year].filter(Boolean).join(', ');
       if (label) content.appendChild(el('small', '', label));
       content.appendChild(el('h3', '', a.title));
@@ -195,10 +190,12 @@
     return section;
   }
 
-  box.append(gallery(), details());
+  const photos = gallery();
+  if (photos) box.appendChild(photos);
+  else box.classList.add('cd-no-photos');
+  box.appendChild(details());
   if (wins.length >= 3) {
     box.classList.add('cd-many-wins');
-    if (!U.compImages(c).length) box.classList.add('cd-many-wins-no-photos');
     box.appendChild(achievementList());
   }
   window.NUCLEO_MOTION?.reveal(box);

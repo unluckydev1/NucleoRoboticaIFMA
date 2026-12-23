@@ -16,7 +16,7 @@
      title:    título do bloco
      text:     "parágrafo"  ou  ["parágrafo 1", "parágrafo 2"]
      images:   ["caminho.jpg", { src: "caminho.jpg", caption: "Legenda" }, { caption: "Foto da equipe" }]
-               Sem "src", aparece um espaço reservado com a legenda.
+               Sem "src", a foto não aparece e o bloco se ajusta às que existem.
      stats:    [{ value: "288", label: "pontos" }]
      members:  ["orion-lucas"]  (opcional; mostra os avatares dos integrantes do bloco)
      links:    [{ label: "Ler o mangá", href: "assets/..." }]  (opcional)
@@ -30,7 +30,7 @@ window.NUCLEO_BLOCKS = (function () {
 
   const asImage = (i) => (typeof i === 'string' ? { src: i, caption: '' } : (i || {}));
 
-  /* quantas imagens cada layout pede (completa com espaços reservados) */
+  /* quantas imagens cada layout usa */
   const SLOTS = { split: 1, banner: 1, trio: 3, mosaic: 3, duo: 2, stats: 0, steps: 0, text: 0 };
 
   function figure(image, index, all, label) {
@@ -66,12 +66,6 @@ window.NUCLEO_BLOCKS = (function () {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
         });
       }
-    } else {
-      fig.classList.add('is-placeholder');
-      const mark = el('span', 'blk-ph-mark');
-      mark.setAttribute('aria-hidden', 'true');
-      fig.append(mark, el('span', 'blk-ph-text', image.caption || 'Foto em breve'));
-      return fig;
     }
 
     if (image.caption) fig.appendChild(el('figcaption', '', image.caption));
@@ -162,16 +156,17 @@ window.NUCLEO_BLOCKS = (function () {
   }
 
   function block(b, i) {
-    const layout = SLOTS[b.layout] !== undefined ? b.layout : 'split';
+    const wanted = SLOTS[b.layout] !== undefined ? b.layout : 'split';
+    const given = toArray(b.images || []).filter(Boolean).map(asImage).filter((im) => im.src);
+    const images = given.slice(0, SLOTS[wanted] || given.length);
+
+    /* faltou foto: troca para o layout que comporta as que existem */
+    let layout = wanted;
+    if (SLOTS[wanted] > images.length) layout = ['banner', 'split', 'duo'][images.length];
     const sec = el('section', `blk blk-l-${layout}`);
     if (b.presentation) sec.classList.add(`is-${b.presentation}`);
     if (layout === 'split') sec.classList.add(b.side === 'left' ? 'is-left' : 'is-right');
     if (b.title) sec.setAttribute('aria-label', b.title);
-
-    const given = toArray(b.images || []).filter((x) => x !== undefined && x !== null).map(asImage);
-    const slots = Math.max(SLOTS[layout], 0);
-    const images = given.slice(0, slots || given.length);
-    while (images.length < slots) images.push({ src: '', caption: '' });
 
     const label = b.eyebrow || b.title || '';
     const figs = images.map((im, n) => figure(im, n, images, label));
@@ -179,7 +174,8 @@ window.NUCLEO_BLOCKS = (function () {
     if (layout === 'text') {
       sec.appendChild(copy(b));
     } else if (layout === 'banner') {
-      sec.append(figs[0], copy(b));
+      if (figs[0]) sec.appendChild(figs[0]);
+      sec.appendChild(copy(b));
     } else if (layout === 'trio' || layout === 'duo') {
       const row = el('div', 'blk-row');
       figs.forEach((f) => row.appendChild(f));

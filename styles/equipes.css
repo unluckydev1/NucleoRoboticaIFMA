@@ -8,7 +8,7 @@
    estrelas/circuitos começam quando a seção aparece (equipes.js).
    ========================================================= */
 
-.section.eq-section { padding-bottom: 0; overflow: hidden; }
+.eq-section { padding-bottom: 0; overflow: hidden; }
 
 .eq-split {
   --slant: 72px;            /* inclinação da diagonal */
@@ -59,7 +59,7 @@
   outline-offset: -8px;
 }
 
-/* camadas: efeito, cor da equipe, véu (recuo), numeral, conteúdo */
+/* camadas: efeito, cor da equipe, véu (recuo), conteúdo */
 .eq-effect {
   position: absolute;
   inset: 0;
@@ -93,24 +93,6 @@
   background: #05060A;
   opacity: 0;
 }
-
-.eq-index {
-  position: absolute;
-  top: 14px;
-  left: var(--edge);
-  z-index: 3;
-
-  color: transparent;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(5rem, 12vw, 9rem);
-  font-weight: 700;
-  line-height: 1;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
-
-  transition: -webkit-text-stroke-color 0.4s ease;
-}
-
-.eq-panel:last-child .eq-index { right: var(--edge); left: auto; }
 
 .eq-content {
   position: relative;
@@ -151,10 +133,8 @@
   display: inline-block;
   padding-bottom: 6px;
 
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .eq-cta::after {
@@ -174,8 +154,7 @@
 
 /* ---------- destaque ---------- */
 
-.eq-panel:is(:hover, :focus-visible)::before { opacity: 0.42; }
-.eq-panel:is(:hover, :focus-visible) .eq-index { -webkit-text-stroke-color: var(--team); }
+.eq-panel:is(:hover, :focus-visible)::before { opacity: 0.24; }
 .eq-panel:is(:hover, :focus-visible) .eq-logo { transform: scale(1.07); }
 .eq-panel:is(:hover, :focus-visible) .eq-cta::after { transform: scaleX(1); }
 
@@ -295,10 +274,4 @@
   .eq-panel:last-child .eq-logo,
   .eq-panel:last-child .eq-content p { margin-left: 0; }
   .eq-panel:last-child .eq-cta::after { transform-origin: left; }
-  .eq-index,
-  .eq-panel:last-child .eq-index {
-    right: var(--edge);
-    left: auto;
-    font-size: 5rem;
-  }
 }

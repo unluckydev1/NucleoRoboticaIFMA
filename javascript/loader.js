@@ -19,14 +19,14 @@
     'javascript/render.js'
   ];
   const pages = {
-    notfound: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js'],
-    home: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/equipes.js', 'javascript/common.js', 'javascript/hero.js', 'javascript/motion.js'],
+    notfound: ['javascript/shapes.js', 'javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js'],
+    home: ['javascript/shapes.js', 'javascript/stars.js', 'javascript/circuit.js', 'javascript/equipes.js', 'javascript/common.js', 'javascript/hero.js', 'javascript/motion.js'],
     competition: ['javascript/blocos.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/competicao.js'],
-    competitions: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/competicoes.js'],
-    achievements: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/conquistas.js'],
-    gallery: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/galeria.js'],
-    members: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/integrantes.js'],
-    project: ['javascript/stars.js', 'javascript/circuit.js', 'javascript/blocos.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/projeto.js'],
+    competitions: ['javascript/shapes.js', 'javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/competicoes.js'],
+    achievements: ['javascript/shapes.js', 'javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/conquistas.js'],
+    gallery: ['javascript/shapes.js', 'javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/galeria.js'],
+    members: ['javascript/shapes.js', 'javascript/stars.js', 'javascript/circuit.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/filters.js', 'javascript/integrantes.js'],
+    project: ['javascript/shapes.js', 'javascript/stars.js', 'javascript/circuit.js', 'javascript/blocos.js', 'javascript/common.js', 'javascript/motion.js', 'javascript/projeto.js'],
     nexa: ['javascript/common.js', 'javascript/motion.js', 'javascript/circuit.js', 'javascript/carousel.js'],
     orion: ['javascript/common.js', 'javascript/motion.js', 'javascript/stars.js', 'javascript/carousel.js']
   };

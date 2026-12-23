@@ -35,7 +35,7 @@ As páginas do núcleo abrem no tema IFMA. O seletor no topo troca para Órion o
 
 Sem escolha guardada, o tema acompanha a equipe de onde a pessoa veio: o parâmetro `context` passa pelos links internos e termina ao voltar ao Núcleo. Filtros como `equipe` selecionam dados e não alteram o tema.
 
-As cores do IFMA ficam no início de `styles/nucleo.css`; as das equipes, em `palettes`, em `javascript/theme.js`. Cada tema leva um efeito ao cabeçalho da página: circuitos no IFMA e na NEXA, estrelas na Órion. Os intervalos das estrelas cadentes ficam em `--shooting-star-interval` e `--shooting-star-secondary-interval`, dentro de `.starfield` (`styles/base.css`).
+As cores do IFMA ficam no início de `styles/nucleo.css`; as das equipes, em `palettes`, em `javascript/theme.js`. Cada tema leva um efeito ao cabeçalho da página: formas da marca do IF no tema geral (`javascript/shapes.js`), estrelas na Órion e circuitos na NEXA. Os intervalos das estrelas cadentes ficam em `--shooting-star-interval` e `--shooting-star-secondary-interval`, dentro de `.starfield` (`styles/base.css`).
 
 Para ajustar o campo de estrelas, edite `STAR_CONFIG` no início de `javascript/stars.js`. Para ajustar os circuitos, edite `CFG` no início de `javascript/circuit.js`. Os dois arquivos expõem `NUCLEO_FX.stars(elemento)` e `NUCLEO_FX.circuit(canvas)`, usados também pelos painéis da home.
 

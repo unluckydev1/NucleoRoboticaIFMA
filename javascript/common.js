@@ -10,15 +10,15 @@ const sourceTeam = document.body.dataset.team || '';    // só nas páginas das 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
-/* ---------- efeito animado: circuitos (IFMA e NEXA) ou estrelas (Órion) ---------- */
+/* ---------- efeito animado: cada tema tem o seu ---------- */
 
-const IFMA_CIRCUIT = { green: '150, 224, 165', purple: '255, 122, 112' };
+const MOTIFS = { ifma: 'shapes', orion: 'stars', nexa: 'circuit' };
 
 function mountMotif() {
   const host = document.querySelector('main .hero, main .page-head, main .project-hero');
   if (!host || !theme) return;
 
-  const effect = theme.current === 'orion' ? 'stars' : 'circuit';
+  const effect = MOTIFS[theme.current];
   const mount = window.NUCLEO_FX && window.NUCLEO_FX[effect];
   host.querySelector('.motif')?.remove();
   if (!mount) return;
@@ -26,8 +26,8 @@ function mountMotif() {
   const layer = document.createElement(effect === 'stars' ? 'div' : 'canvas');
   layer.className = effect === 'stars' ? 'motif starfield' : 'motif';
   layer.setAttribute('aria-hidden', 'true');
-  host.append(layer);
-  mount(layer, theme.current === 'ifma' ? IFMA_CIRCUIT : undefined);
+  host.prepend(layer);   // atrás da foto da abertura
+  mount(layer);
 }
 
 

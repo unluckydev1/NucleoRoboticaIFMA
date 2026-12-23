@@ -37,7 +37,7 @@ Ficam no início de `styles/nucleo.css`.
 | Onde | O que acontece | Por quê |
 | --- | --- | --- |
 | Abertura | Título, texto e botões entram em sequência; quatro fotos se alternam | Mostra pessoas e robôs logo na primeira tela |
-| Cabeçalhos | Circuitos ou estrelas, conforme o tema | Liga o núcleo à identidade das equipes |
+| Cabeçalhos | Formas da marca do IF no tema geral, estrelas na Órion, circuitos na NEXA | Cada tema tem uma linguagem só dele |
 | Listas | Um item entra depois do outro | Conduz a leitura |
 | Conquistas | O placar conta até o total real | Dá peso aos resultados |
 | Competições | Letreiro contínuo | Mostra todas em uma faixa |
@@ -61,7 +61,7 @@ Ficam no início de `styles/nucleo.css`.
 | --- | --- |
 | Quadros vazios no lugar de fotos | Davam aparência de site inacabado |
 | Rótulo acima de cada título | Repetia o que o título já dizia |
-| Círculos e texturas de fundo | Os circuitos fazem esse papel com sentido |
+| Círculos e texturas de fundo | As formas da marca do IF fazem esse papel com sentido |
 | Numerais 01 e 02 nas equipes | Sugeriam uma ordem que não existe |
 
 ### Mantido

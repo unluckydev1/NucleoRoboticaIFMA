@@ -2,7 +2,7 @@
    TEMAS (carregar no início do <body>, antes de qualquer conteúdo,
    para a página já nascer na cor certa)
 
-   ifma   padrão, definido em styles/nucleo.css
+   ifma   formas; padrão, definido em styles/nucleo.css
    orion  estrelas
    nexa   circuitos
 
